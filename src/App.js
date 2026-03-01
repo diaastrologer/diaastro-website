@@ -45,6 +45,9 @@ export default function DiaAstroWebsite() {
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [inlineName, setInlineName] = useState('');
   const [inlinePhone, setInlinePhone] = useState('');
+  const [inlineDob, setInlineDob] = useState('');   // year of birth
+  const [inlineTob, setInlineTob] = useState('');   // time of birth
+  const [inlinePob, setInlinePob] = useState('');   // place of birth
   const [inlineError, setInlineError] = useState('');
 
   // Per-feature usage counters (max 2 each)
@@ -53,14 +56,35 @@ export default function DiaAstroWebsite() {
   const [guidanceUsageCount, setGuidanceUsageCount] = useState(0);
 
   const submitInlineLead = (feature) => {
+    // Name validation
     if (!inlineName.trim()) { setInlineError('Please enter your name.'); return; }
+    // Phone validation — exactly 10 digits
     const phoneClean = inlinePhone.replace(/\D/g, '');
-    if (phoneClean.length < 10) { setInlineError('Please enter a valid 10-digit mobile number.'); return; }
+    if (phoneClean.length !== 10) { setInlineError('Please enter a valid 10-digit mobile number.'); return; }
+    // Year of birth validation — 4 digits, between 1900 and current year
+    const dobVal = inlineDob.trim();
+    const currentYear = new Date().getFullYear();
+    if (!dobVal) { setInlineError('Please enter your year of birth.'); return; }
+    if (!/^\d{4}$/.test(dobVal) || parseInt(dobVal) < 1900 || parseInt(dobVal) > currentYear) {
+      setInlineError(`Please enter a valid year of birth (1900–${currentYear}).`); return;
+    }
+    // Time of birth validation — HH:MM format
+    if (!inlineTob.trim()) { setInlineError('Please enter your time of birth.'); return; }
+    // Place of birth validation
+    if (!inlinePob.trim()) { setInlineError('Please enter your place of birth.'); return; }
+
     // Unlock immediately — no waiting for server
     setLeadSubmitted(true);
     setInlineError('');
     // Save to backend in background (fire-and-forget)
-    saveLeadApi({ name: inlineName.trim(), phone: phoneClean, feature }).catch(() => {});
+    saveLeadApi({
+      name:    inlineName.trim(),
+      phone:   phoneClean,
+      feature,
+      dob:     dobVal,
+      tob:     inlineTob.trim(),
+      pob:     inlinePob.trim(),
+    }).catch(() => {});
   };
 
   const [guidanceQuestion, setGuidanceQuestion] = useState('');
@@ -1833,7 +1857,7 @@ export default function DiaAstroWebsite() {
 
         .inline-lead-input {
           flex: 1;
-          min-width: 160px;
+          min-width: 200px;
           background: rgba(255,255,255,0.06);
           border: 1px solid rgba(212,175,55,0.3);
           border-radius: 8px;
@@ -2020,19 +2044,40 @@ export default function DiaAstroWebsite() {
                 <input
                   type="text"
                   className="inline-lead-input"
-                  placeholder="Your Name"
+                  placeholder="Your Name *"
                   value={inlineName}
                   onChange={(e) => setInlineName(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && submitInlineLead('palm')}
                 />
                 <input
                   type="tel"
                   className="inline-lead-input"
-                  placeholder="Phone Number"
+                  placeholder="Phone Number (10 digits) *"
                   value={inlinePhone}
-                  onChange={(e) => setInlinePhone(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && submitInlineLead('palm')}
-                  maxLength={15}
+                  onChange={(e) => setInlinePhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                  maxLength={10}
+                />
+                <input
+                  type="text"
+                  className="inline-lead-input"
+                  placeholder="Year of Birth (e.g. 1990) *"
+                  value={inlineDob}
+                  onChange={(e) => setInlineDob(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  maxLength={4}
+                />
+                <input
+                  type="time"
+                  className="inline-lead-input"
+                  placeholder="Time of Birth *"
+                  value={inlineTob}
+                  onChange={(e) => setInlineTob(e.target.value)}
+                  title="Time of Birth"
+                />
+                <input
+                  type="text"
+                  className="inline-lead-input"
+                  placeholder="Place of Birth (City, State) *"
+                  value={inlinePob}
+                  onChange={(e) => setInlinePob(e.target.value)}
                 />
                 <button
                   className="inline-lead-btn"
@@ -2042,7 +2087,7 @@ export default function DiaAstroWebsite() {
                 </button>
               </div>
               {inlineError && <p className="inline-lead-error">⚠️ {inlineError}</p>}
-              <p className="inline-lead-note">We capture your Name and Phone Number for future campaign communication.</p>
+              <p className="inline-lead-note">We capture your details for personalised astrology guidance and future campaign communication.</p>
             </div>
           )}
 
@@ -2180,19 +2225,40 @@ export default function DiaAstroWebsite() {
                 <input
                   type="text"
                   className="inline-lead-input"
-                  placeholder="Your Name"
+                  placeholder="Your Name *"
                   value={inlineName}
                   onChange={(e) => setInlineName(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && submitInlineLead('guidance')}
                 />
                 <input
                   type="tel"
                   className="inline-lead-input"
-                  placeholder="Phone Number"
+                  placeholder="Phone Number (10 digits) *"
                   value={inlinePhone}
-                  onChange={(e) => setInlinePhone(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && submitInlineLead('guidance')}
-                  maxLength={15}
+                  onChange={(e) => setInlinePhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                  maxLength={10}
+                />
+                <input
+                  type="text"
+                  className="inline-lead-input"
+                  placeholder="Year of Birth (e.g. 1990) *"
+                  value={inlineDob}
+                  onChange={(e) => setInlineDob(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  maxLength={4}
+                />
+                <input
+                  type="time"
+                  className="inline-lead-input"
+                  placeholder="Time of Birth *"
+                  value={inlineTob}
+                  onChange={(e) => setInlineTob(e.target.value)}
+                  title="Time of Birth"
+                />
+                <input
+                  type="text"
+                  className="inline-lead-input"
+                  placeholder="Place of Birth (City, State) *"
+                  value={inlinePob}
+                  onChange={(e) => setInlinePob(e.target.value)}
                 />
                 <button
                   className="inline-lead-btn"
@@ -2202,7 +2268,7 @@ export default function DiaAstroWebsite() {
                 </button>
               </div>
               {inlineError && <p className="inline-lead-error">⚠️ {inlineError}</p>}
-              <p className="inline-lead-note">We capture your Name and Phone Number for future campaign communication.</p>
+              <p className="inline-lead-note">We capture your details for personalised astrology guidance and future campaign communication.</p>
             </div>
           )}
 
