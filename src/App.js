@@ -1169,6 +1169,50 @@ export default function DiaAstroWebsite() {
             bottom: 20px;
             right: 20px;
           }
+
+          /* Section padding — prevent overflow */
+          section {
+            padding: 3rem 1rem !important;
+            overflow-x: hidden;
+          }
+
+          /* Inline lead form — mobile fixes */
+          .inline-lead-form {
+            padding: 1rem 0.9rem;
+            margin-left: 0;
+            margin-right: 0;
+          }
+
+          .inline-lead-inputs {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .inline-lead-input {
+            min-width: unset;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            padding: 0.7rem 0.9rem;
+          }
+
+          .inline-lead-btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+          }
+
+          /* Palm and guidance section — mobile padding fix */
+          .palm-section-wrap {
+            padding: 1.5rem 1rem;
+            margin: 0;
+            border-radius: 16px;
+          }
+
+          .guidance-section {
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+          }
         }
 
         /* Booking Section */
@@ -1841,6 +1885,8 @@ export default function DiaAstroWebsite() {
         .inline-lead-form {
           margin-bottom: 1.5rem;
           padding: 1.2rem 1.4rem;
+          box-sizing: border-box;
+          width: 100%;
           background: rgba(212,175,55,0.07);
           border: 1px solid rgba(212,175,55,0.25);
           border-radius: 14px;
@@ -1855,7 +1901,7 @@ export default function DiaAstroWebsite() {
 
         .inline-lead-input {
           flex: 1;
-          min-width: 200px;
+          min-width: 140px;
           background: rgba(255,255,255,0.06);
           border: 1px solid rgba(212,175,55,0.3);
           border-radius: 8px;
