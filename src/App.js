@@ -2643,7 +2643,29 @@ export default function DiaAstroWebsite() {
             }}>
               <strong style={{ color: '#FFD700' }}>📋 Important:</strong> Accurate birth details (date, time, place) are essential for precise astrological predictions. If birth time is unknown, mention it in the message.
             </div>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Form submitted! We will contact you soon.'); }}>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              const name = e.target.querySelector('#name').value.trim();
+              const email = e.target.querySelector('#email').value.trim();
+              const phone = e.target.querySelector('#phone').value.replace(/\D/g, '').slice(0, 10);
+              const dob = e.target.querySelector('#dob').value;
+              const tob = e.target.querySelector('#tob').value;
+              const pob = e.target.querySelector('#pob').value.trim();
+              const consultation = e.target.querySelector('#consultation').value;
+              const message = e.target.querySelector('#message').value.trim();
+              saveLeadApi({
+                name,
+                phone,
+                feature: consultation || 'contact-form',
+                source: 'contact-form',
+                dob,
+                tob,
+                pob,
+                notes: `Email: ${email}${message ? ' | Msg: ' + message.slice(0, 200) : ''}`,
+              }).catch(() => {});
+              alert('Thank you! Your consultation request has been submitted. We will contact you soon.');
+              e.target.reset();
+            }}>
               <div className="form-group">
                 <label htmlFor="name">Your Name *</label>
                 <input type="text" id="name" required placeholder="Enter your full name" />
