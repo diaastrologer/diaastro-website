@@ -45,7 +45,7 @@ export default function DiaAstroWebsite() {
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [inlineName, setInlineName] = useState('');
   const [inlinePhone, setInlinePhone] = useState('');
-  const [inlineDob, setInlineDob] = useState('');   // year of birth
+  const [inlineDob, setInlineDob] = useState('');   // date of birth (YYYY-MM-DD)
   const [inlineTob, setInlineTob] = useState('');   // time of birth
   const [inlinePob, setInlinePob] = useState('');   // place of birth
   const [inlineError, setInlineError] = useState('');
@@ -61,12 +61,9 @@ export default function DiaAstroWebsite() {
     // Phone validation — exactly 10 digits
     const phoneClean = inlinePhone.replace(/\D/g, '');
     if (phoneClean.length !== 10) { setInlineError('Please enter a valid 10-digit mobile number.'); return; }
-    // Year of birth validation — 4 digits, between 1900 and current year
+    // Date of birth validation
     const dobVal = inlineDob.trim();
-    const currentYear = new Date().getFullYear();
-    if (!dobVal) { setInlineError('Please enter your year of birth.'); return; }
-    if (!/^\d{4}$/.test(dobVal) || parseInt(dobVal) < 1900 || parseInt(dobVal) > currentYear) {
-      setInlineError(`Please enter a valid year of birth (1900–${currentYear}).`); return;
+    if (!dobVal) { setInlineError('Please enter your date of birth.'); return;
     }
     // Time of birth validation — HH:MM format
     if (!inlineTob.trim()) { setInlineError('Please enter your time of birth.'); return; }
@@ -2101,12 +2098,11 @@ export default function DiaAstroWebsite() {
                   maxLength={10}
                 />
                 <input
-                  type="text"
+                  type="date"
                   className="inline-lead-input"
-                  placeholder="Year of Birth (e.g. 1990) *"
+                  placeholder="Date of Birth *"
                   value={inlineDob}
-                  onChange={(e) => setInlineDob(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                  maxLength={4}
+                  onChange={(e) => setInlineDob(e.target.value)}
                 />
                 <input
                   type="time"
@@ -2282,12 +2278,11 @@ export default function DiaAstroWebsite() {
                   maxLength={10}
                 />
                 <input
-                  type="text"
+                  type="date"
                   className="inline-lead-input"
-                  placeholder="Year of Birth (e.g. 1990) *"
+                  placeholder="Date of Birth *"
                   value={inlineDob}
-                  onChange={(e) => setInlineDob(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                  maxLength={4}
+                  onChange={(e) => setInlineDob(e.target.value)}
                 />
                 <input
                   type="time"
@@ -2553,7 +2548,7 @@ export default function DiaAstroWebsite() {
               </div>
             </div>
             <div className="social-links">
-              <a href="https://facebook.com" className="social-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/profile.php?id=1015360408322903" className="social-link" target="_blank" rel="noopener noreferrer">
                 <Facebook size={20} />
               </a>
               <a href="https://instagram.com" className="social-link" target="_blank" rel="noopener noreferrer">
