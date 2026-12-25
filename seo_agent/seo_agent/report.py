@@ -37,6 +37,10 @@ def markdown(state):
     lines = [f"# DiaAstro SEO report", "", f"Run: {state['run_at']} · Source: {state['source']}", "", "## Agents", ""]
     lines += [f"- {n}: {a['status']}. {a['note']}" for n, a in state["agents"].items()]
     auto = state.get("autopilot", {"status": "off", "changes": []})
+    sc = state["agents"].get("Analytics Agent", {}).get("metrics", {}).get("search_console")
+    if sc:
+        lines += ["", "## Google searches (India, last 28 days)", "",
+                  f"Clicks {sc['clicks']}, impressions {sc['impressions']}, click rate {sc['ctr']:.1%}. {sc['note']}"]
     lines += ["", "## Autopilot", "", auto["status"], *[f"- {c}" for c in auto["changes"]], "", "## Findings", ""]
     for f in state["findings"]:
         lines += [f"### {f['severity']} {f['title']} (`{f['id']}`)", "", f"- Evidence: {f['evidence']}", f"- Action: {f['action']}",

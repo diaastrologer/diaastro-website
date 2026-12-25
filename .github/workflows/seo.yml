@@ -34,7 +34,12 @@ jobs:
       - name: Run the agents
         env:
           TOKEN: ${{ github.token }}
+          GSC_KEY: ${{ secrets.GSC_KEY }}
         run: |
+          if [ -n "$GSC_KEY" ]; then   # Search Console key, kept in the repository's encrypted secrets
+            printf '%s' "$GSC_KEY" > "$RUNNER_TEMP/gsc-key.json"
+            export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/gsc-key.json"
+          fi
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
           cd seo_agent && python -m seo_agent run
       - name: Show the report
