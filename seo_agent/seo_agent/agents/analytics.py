@@ -33,6 +33,18 @@ def fetch_ga4(session, prop, start, end):
     return [float(v["value"]) for v in rows[0]["metricValues"]] if rows else [0, 0]
 
 
+def reason(error):
+    """Google's status code and explanation, so a failed connection can be fixed."""
+    response = getattr(error, "response", None)
+    if response is None:
+        return type(error).__name__
+    try:
+        message = response.json()["error"]["message"]
+    except Exception:
+        message = ""
+    return f"HTTP {response.status_code} {message[:220]}".strip()
+
+
 def run(ctx, make_session=google_session):
     key, prop = os.getenv("GOOGLE_APPLICATION_CREDENTIALS"), os.getenv("GA4_PROPERTY_ID")
     if ctx["offline"] or not key:
@@ -48,7 +60,7 @@ def run(ctx, make_session=google_session):
         out.metrics["search_console"] = {"clicks": clicks, "impressions": shown, "ctr": round(clicks / shown, 4) if shown else 0,
                                          "note": "Top query and page rows only; not a complete total."}
     except Exception as e:
-        problems.append(f"Search Console: {type(e).__name__}")
+        problems.append(f"Search Console: {reason(e)}")
     if prop:
         try:
             sessions, events = fetch_ga4(session, prop, start, end)
