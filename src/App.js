@@ -2074,6 +2074,7 @@ export default function DiaAstroWebsite() {
             <ul>
               <li><button className="nav-link" onClick={() => scrollToSection('home')}>Home</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('services')}>Services</button></li>
+              <li><a className="nav-link" href="/kundli">Free Kundli</a></li>
               <li><button className="nav-link" onClick={() => scrollToSection('palm')}>Palm Reading</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('guidance')}>AI Guidance</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('about')}>About</button></li>
@@ -2108,6 +2109,10 @@ export default function DiaAstroWebsite() {
               <Calendar size={20} />
               Book Appointment
             </button>
+            <a href="/kundli" className="btn btn-secondary">
+              <Star size={20} />
+              Free Kundli
+            </a>
           </div>
         </div>
       </section>
