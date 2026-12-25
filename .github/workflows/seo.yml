@@ -1,0 +1,54 @@
+name: DiaAstro SEO autopilot
+on:
+  schedule:
+    - cron: "47 3 * * *"   # 09:17 India time
+  push:
+    branches: [main]
+    paths: [".github/workflows/seo.yml"]   # first run, as soon as this is added
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: seo-autopilot
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r seo_agent/requirements.txt && python -m playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            seo_agent/data/state.json
+            seo_agent/data/failed.json
+          key: seo-state-${{ github.run_id }}
+          restore-keys: seo-state-
+      - name: Run the agents
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          cd seo_agent && python -m seo_agent run
+      - name: Show the report
+        if: always()
+        run: cat seo_agent/data/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            seo_agent/data/state.json
+            seo_agent/data/failed.json
+          key: seo-state-${{ github.run_id }}
+      - name: Keep the daily schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable seo.yml --repo "$GITHUB_REPOSITORY"

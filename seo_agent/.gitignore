@@ -1,0 +1,5 @@
+__pycache__/
+data/
+*key*.json
+*credentials*.json
+.env

@@ -1,0 +1,63 @@
+{
+  "site": "https://diaastro.in",
+  "repo": "https://github.com/diaastrologer/diaastro-website.git",
+  "autopilot": true,
+  "max_pages": 100,
+  "gsc_site": "sc-domain:diaastro.in",
+  "competitors_note": "Starting list from general knowledge, not yet validated by search-result research. Edit freely.",
+  "competitors": [
+    "https://www.astrosage.com",
+    "https://astrotalk.com",
+    "https://www.astroyogi.com",
+    "https://www.ganeshaspeaks.com",
+    "https://www.clickastro.com",
+    "https://instaastro.com",
+    "https://www.anytimeastro.com",
+    "https://www.mpanchang.com",
+    "https://www.drikpanchang.com",
+    "https://www.prokerala.com",
+    "https://www.indastro.com",
+    "https://www.astrosawal.com",
+    "https://www.askganesha.com",
+    "https://www.astrocamp.com",
+    "https://www.vedicrishi.in"
+  ],
+  "keywords": {
+    "Consultation": [
+      "best astrologer in india",
+      "best vedic astrologer in india",
+      "online astrologer consultation",
+      "vedic astrology consultation"
+    ],
+    "Career": [
+      "career astrology consultation",
+      "job prediction by date of birth",
+      "government job astrology",
+      "promotion prediction astrology"
+    ],
+    "Marriage": [
+      "marriage prediction by date of birth",
+      "marriage astrology consultation",
+      "kundli matching online",
+      "mangal dosh analysis"
+    ],
+    "Business": [
+      "business astrology consultation",
+      "share market astrology",
+      "muhurat to start business"
+    ],
+    "Kundli": [
+      "free kundli online",
+      "janam kundli reading",
+      "birth chart analysis",
+      "dasha analysis",
+      "kaal sarp dosh",
+      "pitra dosh"
+    ],
+    "AI tools": [
+      "ai palm reading",
+      "free ai astrology",
+      "ai kundli analysis"
+    ]
+  }
+}
