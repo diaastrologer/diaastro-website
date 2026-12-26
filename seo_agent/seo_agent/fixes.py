@@ -112,7 +112,7 @@ def remove_hidden_text(repo):
 
 def sitemap(repo):
     p = repo / "public" / "sitemap.xml"
-    wanted = [SITE + "/", SITE + "/kundli"] + [f"{SITE}/{x['slug']}" for x in PAGES]
+    wanted = [SITE + "/", SITE + "/kundli", SITE + "/panchang"] + [f"{SITE}/{x['slug']}" for x in PAGES]
     if p.exists() and re.findall(r"<loc>(.*?)</loc>", read(p)) == wanted:
         return None
     today = date.today().isoformat()

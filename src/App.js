@@ -2085,6 +2085,19 @@ export default function DiaAstroWebsite() {
           header.scrolled { backdrop-filter: none; }
         }
 
+        /* Keep menu items on one line */
+        .nav-link, header .logo { white-space: nowrap; }
+        @media (min-width: 769px) and (max-width: 1500px) {
+          header { padding-left: 1rem; padding-right: 1rem; }
+          .top-strip { margin-left: -1rem; margin-right: -1rem; }
+          header nav ul { gap: 0.9rem; }
+          header nav { margin-left: 1rem; }
+          header .nav-link { font-size: 0.85rem; }
+        }
+        @media (min-width: 769px) and (max-width: 1150px) {
+          header nav ul { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.2rem; }
+        }
+
         /* Premium finish */
         .astro-site h1, .astro-site .section-title, .booking-section h2 {
           font-family: 'Cormorant Garamond', 'Playfair Display', serif;
@@ -2179,6 +2192,7 @@ export default function DiaAstroWebsite() {
               <li><button className="nav-link" onClick={() => scrollToSection('services')}>Services</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('course')}>Astrology Course</button></li>
               <li><a className="nav-link" href="/kundli">Free Kundli</a></li>
+              <li><a className="nav-link" href="/panchang">Panchang</a></li>
               <li><button className="nav-link" onClick={() => scrollToSection('palm')}>Palm Reading</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('guidance')}>AI Guidance</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('about')}>About</button></li>

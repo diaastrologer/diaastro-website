@@ -1,0 +1,24 @@
+.p-page { min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #3F2675 0%, #161743 45%, #0B0F2F 100%); color: #F6F1E4; font: 1.05rem/1.6 'Poppins', sans-serif; }
+.p-page * { box-sizing: border-box; }
+body { margin: 0; }
+.p-header { display: flex; justify-content: space-between; padding: 1.2rem 1.5rem; }
+.p-header a { color: #FFD700; text-decoration: none; font-weight: 600; }
+.p-page main { max-width: 860px; margin: 0 auto; padding: 0 1rem 4rem; text-align: center; }
+.p-page h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 9vw, 4.8rem); line-height: 1.2; margin: 0.5rem 0; color: #F3DC9B; }
+.p-page h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; margin: 0 0 0.6rem; color: #F3DC9B; }
+.p-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
+.p-controls label { display: flex; flex-direction: column; text-align: left; font-size: 0.9rem; color: #E7C97A; }
+.p-controls select, .p-controls input { min-width: 220px; min-height: 48px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1.05rem; border-radius: 10px; border: 1px solid #C9A44C; background: #14163E; color: #fff; color-scheme: dark; }
+.p-day { font-size: 1.2rem; }
+.p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.p-card { border: 1px solid rgba(231, 201, 122, 0.4); border-radius: 16px; padding: 1rem; background: rgba(255, 255, 255, 0.05); }
+.p-card span, .p-card em { display: block; color: #E7C97A; font-style: normal; font-size: 0.95rem; }
+.p-card strong { display: block; font-size: 1.5rem; }
+.p-rahu { background: #7C1D30; border: 2px solid #FF8C8C; border-radius: 18px; padding: 1.2rem; margin: 1.5rem 0; }
+.p-rahu span { display: block; color: #FFD6D6; font-weight: 600; }
+.p-rahu strong { display: block; font-size: clamp(1.8rem, 6vw, 2.8rem); }
+.p-box { border: 1px solid #C9A44C; border-radius: 18px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; background: rgba(31, 25, 82, 0.8); }
+.p-box p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; margin: 0; padding: 0.55rem 0; border-top: 1px solid rgba(231, 201, 122, 0.2); }
+.p-box b { color: #F3DC9B; }
+.p-cta { display: inline-block; margin-top: 0.5rem; padding: 0.9rem 1.8rem; border-radius: 50px; background: linear-gradient(135deg, #F3DC9B, #C9A44C); color: #0B0F2F; font-weight: 700; text-decoration: none; }
+.p-note { font-size: 0.85rem; color: #BDB7D8; margin-top: 1.5rem; }

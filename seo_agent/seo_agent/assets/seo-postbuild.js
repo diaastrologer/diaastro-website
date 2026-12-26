@@ -18,6 +18,8 @@ const pages = [
     description: 'DiaAstro - Vedic Astrology Guidance by Ruchi Bhardwaj. Consultations on career, love, marriage, business and more.' },
   { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online | DiaAstro',
     description: 'Make your free Janam Kundli online: Vedic birth chart, planetary positions, Nakshatra and houses from your birth date, time and place.' },
+  { file: 'panchang.html', url: `${SITE}/panchang`, title: 'Aaj Ka Panchang: Rahu Kaal & Shubh Muhurat Today | DiaAstro',
+    description: 'Today Panchang with Tithi, Nakshatra, Yoga, Rahu Kaal, Abhijit Muhurat and Choghadiya timings for your city.' },
 ];
 
 // Render the React pages to plain HTML, so their text is there before any JavaScript runs.
@@ -48,12 +50,14 @@ function render(component) {
 }
 
 const cssDir = path.join(build, 'static', 'css');
-const kundliCss = (fs.existsSync(cssDir) ? fs.readdirSync(cssDir) : [])
-  .filter((f) => f.endsWith('.css') && fs.readFileSync(path.join(cssDir, f), 'utf8').includes('.k-page'))
+const cssFor = (marker) => (fs.existsSync(cssDir) ? fs.readdirSync(cssDir) : [])
+  .filter((f) => f.endsWith('.css') && fs.readFileSync(path.join(cssDir, f), 'utf8').includes(marker))
   .map((f) => `<link rel="stylesheet" href="/static/css/${f}"/>`).join('');
 pages[0].component = 'App';
 pages[1].component = 'kundli/KundliPage';
-pages[1].extraHead = kundliCss;
+pages[1].extraHead = cssFor('.k-page');
+pages[2].component = 'panchang/PanchangPage';
+pages[2].extraHead = cssFor('.p-page');
 
 for (const p of pages) {
   const graph = [business,
