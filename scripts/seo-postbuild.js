@@ -8,9 +8,9 @@ const template = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const business = {
-  '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'DiaAstro', url: `${SITE}/`,
+  '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
   logo: `${SITE}/logo512.png`, email: 'ruchi.bhardwaj@diaastro.in', telephone: '+91-8625815099',
-  sameAs: ['https://www.instagram.com/dia.astrologer/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj' },
+  sameAs: ['https://www.instagram.com/dia.astrologer/', 'https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj' },
 };
 
 const pages = [
@@ -57,7 +57,7 @@ pages[1].extraHead = kundliCss;
 
 for (const p of pages) {
   const graph = [business,
-    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'DiaAstro', publisher: { '@id': business['@id'] } },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'DiaAstro', alternateName: 'Dia Astro', publisher: { '@id': business['@id'] } },
     { '@type': 'WebPage', url: p.url, name: p.title, description: p.description, isPartOf: { '@id': `${SITE}/#website` } }];
   const head = `<link rel="canonical" href="${p.url}"/>`
     + `<meta property="og:type" content="website"/><meta property="og:url" content="${p.url}"/>`

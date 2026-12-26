@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, Phone, Mail, Calendar, MessageCircle, ChevronDown, Menu, X, MapPin, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
+import { Star, Phone, Mail, Calendar, MessageCircle, ChevronDown, Menu, X, MapPin, Facebook, Instagram } from 'lucide-react';
 import { saveLeadApi, askGuidanceApi, palmReadingApi } from './services/astroApi';
 
 // ─── Static data outside component to avoid stale closure warnings ───────────
@@ -2620,12 +2620,6 @@ export default function DiaAstroWebsite() {
               </a>
               <a href="https://www.instagram.com/dia.astrologer/" className="social-link" target="_blank" rel="noopener noreferrer">
                 <Instagram size={20} />
-              </a>
-              <a href="https://twitter.com" className="social-link" target="_blank" rel="noopener noreferrer">
-                <Twitter size={20} />
-              </a>
-              <a href="https://linkedin.com" className="social-link" target="_blank" rel="noopener noreferrer">
-                <Linkedin size={20} />
               </a>
             </div>
           </div>
