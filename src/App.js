@@ -1327,6 +1327,14 @@ export default function DiaAstroWebsite() {
           font-size: clamp(1.15rem, 2.4vw, 1.45rem); max-width: 760px;
           margin: 0 auto 3rem; color: #EDEAF8; font-weight: 300;
         }
+        .course-lead:has(+ .course-places) { margin-bottom: 1.5rem; }
+        .course-places { margin: 0 auto 2.5rem; color: #EDEAF8; font-size: 1.1rem; }
+        .course-places strong + p { margin-top: 0.4rem; }
+        .course-places strong {
+          display: block; margin-top: 0.4rem; color: #E7C97A;
+          font-family: 'Cormorant Garamond', serif; font-weight: 700;
+          font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: 0.5px;
+        }
         .course-stats {
           display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 3rem;
           border-top: 1px solid rgba(231, 201, 122, 0.35);
@@ -2270,8 +2278,13 @@ export default function DiaAstroWebsite() {
           <h2>Learn Vedic Astrology</h2>
           <p className="course-teacher">Taught by Ruchi Bhardwaj</p>
           <p className="course-lead">
-            Don't just get your chart read. Join her live online classes and learn to read it yourself. Open to students in India and overseas.
+            Don't just get your chart read. Join her live online classes and learn to read it yourself.
           </p>
+          <div className="course-places">
+            <p>Batches already running for students from</p>
+            <strong>India · Singapore · Australia · London</strong>
+            <p>Join an existing batch or start in a new one.</p>
+          </div>
           <div className="course-stats">
             <div className="course-stat">
               <strong>Max 5</strong>
