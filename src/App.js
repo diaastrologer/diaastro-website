@@ -1314,6 +1314,7 @@ export default function DiaAstroWebsite() {
           background: linear-gradient(135deg, #FFF0C2 0%, #E7C97A 45%, #C9A44C 100%);
           -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
+        .course-teacher { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; color: #FFFFFF; margin-bottom: 1rem; }
         .course-lead {
           font-size: clamp(1.15rem, 2.4vw, 1.45rem); max-width: 760px;
           margin: 0 auto 3rem; color: #EDEAF8; font-weight: 300;
@@ -2069,6 +2070,21 @@ export default function DiaAstroWebsite() {
           color: #ff8080;
         }
 
+        /* Contact strip */
+        header, header.scrolled { padding-top: 0; }
+        .top-strip {
+          display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+          margin: 0 -2rem 0.8rem; padding: 0.5rem 1rem;
+          background: linear-gradient(90deg, #C9A44C, #F3DC9B, #C9A44C); color: #0B0F2F;
+          font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+          .top-strip-extra { display: none; }
+          section.hero { padding-top: 9.5rem !important; }
+          .menu-toggle { position: relative; z-index: 2; }
+          header.scrolled { backdrop-filter: none; }
+        }
+
         /* Premium finish */
         .astro-site h1, .astro-site .section-title, .booking-section h2 {
           font-family: 'Cormorant Garamond', 'Playfair Display', serif;
@@ -2116,6 +2132,11 @@ export default function DiaAstroWebsite() {
 
       {/* Header */}
       <header className={scrolled ? 'scrolled' : ''}>
+        <a className="top-strip" href="https://wa.me/918625815099" target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={18} aria-hidden="true" />
+          <span>WhatsApp <strong>+91 86258 15099</strong></span>
+          <span className="top-strip-extra">· Consultations &amp; Astrology Course</span>
+        </a>
         <div className="header-content">
           <a href="#home" className="logo">
             <div className="logo-icon">
@@ -2156,7 +2177,7 @@ export default function DiaAstroWebsite() {
             <ul>
               <li><button className="nav-link" onClick={() => scrollToSection('home')}>Home</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('services')}>Services</button></li>
-              <li><button className="nav-link" onClick={() => scrollToSection('course')}>Learn Astrology</button></li>
+              <li><button className="nav-link" onClick={() => scrollToSection('course')}>Astrology Course</button></li>
               <li><a className="nav-link" href="/kundli">Free Kundli</a></li>
               <li><button className="nav-link" onClick={() => scrollToSection('palm')}>Palm Reading</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('guidance')}>AI Guidance</button></li>
@@ -2189,8 +2210,8 @@ export default function DiaAstroWebsite() {
         </svg>
         <div className="hero-content">
           <button className="course-banner" onClick={() => scrollToSection('course')}>
-            🎓 Learn Vedic Astrology with Ruchi Bhardwaj
-            <b>Online · Max 5 per batch</b>
+            🎓 For students: Ruchi Bhardwaj also teaches astrology
+            <b>View Online Course ›</b>
           </button>
           <h1>Find Clarity in Career, Love, Business & Destiny</h1>
           <p className="hero-subtitle">
@@ -2207,7 +2228,7 @@ export default function DiaAstroWebsite() {
             </a>
             <button onClick={() => scrollToSection('booking')} className="btn btn-secondary">
               <Calendar size={20} />
-              Book Appointment
+              Book Consultation
             </button>
             <a href="/kundli" className="btn btn-secondary">
               <Star size={20} />
@@ -2220,10 +2241,11 @@ export default function DiaAstroWebsite() {
       {/* Astrology Course Section */}
       <section id="course">
         <div className="course-card">
-          <div className="course-eyebrow">✦ Online Astrology Classes ✦</div>
+          <div className="course-eyebrow">✦ Online Astrology Course for Students ✦</div>
           <h2>Learn Vedic Astrology</h2>
+          <p className="course-teacher">Taught by Ruchi Bhardwaj</p>
           <p className="course-lead">
-            Don't just get your chart read. Learn to read it yourself, in live online classes with Astrologer Ruchi Bhardwaj, for students in India and overseas.
+            Don't just get your chart read. Join her live online classes and learn to read it yourself. Open to students in India and overseas.
           </p>
           <div className="course-stats">
             <div className="course-stat">
@@ -2865,7 +2887,7 @@ export default function DiaAstroWebsite() {
           <div className="footer-section">
             <h3>Quick Links</h3>
             <button className="footer-link" onClick={() => scrollToSection('services')}>Services</button>
-            <button className="footer-link" onClick={() => scrollToSection('course')}>Learn Astrology</button>
+            <button className="footer-link" onClick={() => scrollToSection('course')}>Astrology Course</button>
             <button className="footer-link" onClick={() => scrollToSection('palm')}>Palm Reading</button>
             <a className="footer-link" href="/about-ruchi-bhardwaj">About Ruchi Bhardwaj</a>
             <button className="footer-link" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
