@@ -5,11 +5,12 @@
 const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 /** Save visitor lead before unlocking AI features */
-export async function saveLeadApi({ name, phone, feature }) {
+export async function saveLeadApi(lead) {
   const res = await fetch(`${BASE_URL}/save-lead`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, phone, feature }),
+    body: JSON.stringify(lead),
+    keepalive: true,
   });
   return res.json();
 }

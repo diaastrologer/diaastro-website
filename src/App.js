@@ -227,7 +227,7 @@ export default function DiaAstroWebsite() {
   const faqs = [
     {
       question: "How accurate is Vedic astrology?",
-      answer: "Vedic astrology is an ancient science based on precise planetary calculations and time-tested principles. When analyzed by an experienced astrologer with accurate birth details (date, time, place), predictions can be remarkably accurate. However, astrology shows tendencies and probabilities, not absolute certainties. It empowers you with knowledge to make informed decisions."
+      answer: "Vedic astrology is a traditional practice built on calculating planetary positions from your date, time and place of birth. A reading describes tendencies and possible timings, not certainties. Accurate birth details matter, and important decisions should also rest on your own judgement and qualified professional advice."
     },
     {
       question: "How does a birth chart work?",
@@ -235,15 +235,15 @@ export default function DiaAstroWebsite() {
     },
     {
       question: "Can astrology really predict share market trends?",
-      answer: "Share market astrology analyzes planetary transits, especially Jupiter, Saturn, Rahu, and Ketu movements. Specific planetary combinations indicate bullish or bearish trends. While not a replacement for financial analysis, astrology provides timing insights - when to enter, hold, or exit positions for optimal results."
+      answer: "No. Astrology is a traditional practice and cannot predict market prices or promise profit. A consultation can help you reflect on your own timing and approach to risk, but investment decisions should rest on research and advice from a qualified financial adviser."
     },
     {
       question: "What is Karma Dosh and how to resolve it?",
-      answer: "Karma Dosh refers to karmic debts from past actions (this life or previous lives) manifesting as obstacles. Common types include Mangal Dosh (affecting marriage), Kaal Sarp Dosh (blocking progress), and Pitra Dosh (ancestral karma). Analysis include specific mantras, gemstones, rituals, charity, and lifestyle corrections based on your unique chart."
+      answer: "Karma Dosh is a traditional term for challenges in a chart that are linked to past actions, such as Mangal, Kaal Sarp or Pitra Dosh. A consultation looks at what your chart shows and suggests practices such as mantra, charity, gratitude, mindful intention and practical lifestyle changes. No costly gemstones or rituals are recommended."
     },
     {
       question: "How to choose the right muhurat?",
-      answer: "Muhurat is the auspicious timing for important activities. It's calculated by analyzing: Tithi (lunar day), Nakshatra (constellation), Yoga, Karana, and planetary positions. For marriage, business, property, or travel, we select times when benefic planets are strong and malefics are subdued, ensuring success and minimal obstacles."
+      answer: "Muhurat is the traditionally auspicious time for an important activity. It is chosen by looking at the Tithi (lunar day), Nakshatra, Yoga, Karana and planetary positions. It offers a favourable time according to tradition; it cannot guarantee an outcome."
     },
     {
       question: "What information do I need for an accurate reading?",
@@ -2074,6 +2074,9 @@ export default function DiaAstroWebsite() {
         .inline-lead-btn:hover { opacity: 0.88; }
         .inline-lead-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+        .inline-lead-note a { color: #FFD700; }
+        .testimonial-note { text-align: center; font-size: 0.85rem; opacity: 0.75; margin-top: 1rem; }
+
         .inline-lead-note {
           margin-top: 0.7rem;
           font-size: 0.78rem;
@@ -2391,7 +2394,7 @@ export default function DiaAstroWebsite() {
                 </button>
               </div>
               {inlineError && <p className="inline-lead-error">⚠️ {inlineError}</p>}
-              <p className="inline-lead-note">We capture your details for personalised astrology guidance and future campaign communication.</p>
+              <p className="inline-lead-note">We use your details for astrology guidance and may send you occasional updates. You can ask us to stop at any time. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
             </div>
           )}
 
@@ -2567,7 +2570,7 @@ export default function DiaAstroWebsite() {
                 </button>
               </div>
               {inlineError && <p className="inline-lead-error">⚠️ {inlineError}</p>}
-              <p className="inline-lead-note">We capture your details for personalised astrology guidance and future campaign communication.</p>
+              <p className="inline-lead-note">We use your details for astrology guidance and may send you occasional updates. You can ask us to stop at any time. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
             </div>
           )}
 
@@ -2753,6 +2756,7 @@ export default function DiaAstroWebsite() {
             <p className="testimonial-author">{testimonials[currentTestimonial].name}</p>
             <p className="testimonial-location">{testimonials[currentTestimonial].location}</p>
           </div>
+          <p className="testimonial-note">These are individual experiences. Results differ and no outcome is guaranteed.</p>
           <div className="testimonial-dots">
             {testimonials.map((_, index) => (
               <div
@@ -2827,13 +2831,13 @@ export default function DiaAstroWebsite() {
               fontSize: '0.9rem',
               color: '#E0E0E0'
             }}>
-              <strong style={{ color: '#FFD700' }}>📋 Important:</strong> Accurate birth details (date, time, place) are essential for precise astrological predictions. If birth time is unknown, mention it in the message.
+              <strong style={{ color: '#FFD700' }}>📋 Important:</strong> Accurate birth details (date, time, place) are needed for a proper reading. If birth time is unknown, mention it in the message.
             </div>
             <form onSubmit={(e) => {
               e.preventDefault();
               const name = e.target.querySelector('#name').value.trim();
               const email = e.target.querySelector('#email').value.trim();
-              const phone = e.target.querySelector('#phone').value.replace(/\D/g, '').slice(0, 10);
+              const phone = e.target.querySelector('#phone').value.replace(/\D/g, '').slice(0, 15);
               const dob = e.target.querySelector('#dob').value;
               const tob = e.target.querySelector('#tob').value;
               const pob = e.target.querySelector('#pob').value.trim();
@@ -2899,6 +2903,7 @@ export default function DiaAstroWebsite() {
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
                 Submit Consultation Request
               </button>
+              <p className="inline-lead-note">We use your details to reply to your request and may send you occasional updates. You can ask us to stop at any time. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
             </form>
           </div>
         </div>
@@ -2937,6 +2942,7 @@ export default function DiaAstroWebsite() {
             <p>Phone: <a href="tel:+918625815099">+91 8625815099</a></p>
             <p>Email: <a href="mailto:ruchi.bhardwaj@diaastro.in">ruchi.bhardwaj@diaastro.in</a></p>
             <p>Domain: diaastro.in</p>
+            <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p>
           </div>
         </div>
         <div className="footer-bottom">
