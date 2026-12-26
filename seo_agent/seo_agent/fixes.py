@@ -25,7 +25,13 @@ def page_html(page):
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                  {"@type": "ListItem", "position": 2, "name": page["nav"], "item": url}]}]
-    if page["slug"] != "about-ruchi-bhardwaj":
+    org = {"@type": "Organization", "name": "DiaAstro", "url": SITE + "/"}
+    if page["slug"] == "about-ruchi-bhardwaj":
+        graph.append({"@type": "Person", "name": "Ruchi Bhardwaj", "jobTitle": "Vedic Astrologer", "url": url,
+                      "image": SITE + "/Ruchi_Bhardwaj.jpg", "knowsLanguage": ["en", "hi", "pa"], "worksFor": org})
+    elif page["slug"] == "astrology-course":
+        graph.append({"@type": "Course", "name": page["h1"], "description": page["description"], "url": url, "provider": org})
+    else:
         graph.append({"@type": "Service", "name": page["h1"], "url": url, "areaServed": "IN",
                       "provider": {"@type": "Organization", "name": "DiaAstro", "url": SITE + "/"}})
     body = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(t)}</p>" for t in paras) for h, paras in page["sections"])
@@ -37,7 +43,7 @@ def page_html(page):
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/Ruchi_Bhardwaj.jpg"><link rel="icon" href="/favicon.ico">'
             f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>'
             f'<style>{CSS}</style></head><body><header><a href="/">DiaAstro home</a></header><main><h1>{e(page["h1"])}</h1>{photo}'
-            f'<p>{e(page["intro"])}</p>{body}<p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
+            f'<p>{e(page["intro"])}</p>{body}<p>Fees are shared on call: <a href="tel:+918625815099">+91 8625815099</a></p><p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
             f'<p><small>Vedic astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.</small></p>'
             f'</main><footer><nav>{links}<a href="/kundli">Free Janam Kundli</a></nav></footer></body></html>\n')
 

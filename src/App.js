@@ -1349,6 +1349,7 @@ export default function DiaAstroWebsite() {
         .course-stat span { font-size: 1.1rem; color: #D9D4EE; }
         .course-card .btn { font-size: clamp(1.1rem, 2.4vw, 1.3rem); justify-content: center; }
         .course-fee { margin-top: 1.3rem; font-size: 1.1rem; color: #E7DDBE; }
+        .course-fee a { color: #FFD700; }
         @media (max-width: 768px) {
           .course-card { padding: 3rem 1.2rem; border-radius: 20px; }
           .course-stats { grid-template-columns: 1fr; }
@@ -2311,7 +2312,7 @@ export default function DiaAstroWebsite() {
             <MessageCircle size={24} />
             Ask Course Fee on WhatsApp
           </a>
-          <p className="course-fee">For course fee and batch timings, WhatsApp <strong>+91 86258 15099</strong></p>
+          <p className="course-fee">For course fee and batch timings, call or WhatsApp <a href="tel:+918625815099">+91 86258 15099</a>. <a href="/astrology-course">About the course</a></p>
         </div>
       </section>
 
@@ -2808,7 +2809,9 @@ export default function DiaAstroWebsite() {
               <MapPin size={24} />
               <div className="contact-details">
                 <h3>Location</h3>
-                <p>Serving clients across India and worldwide</p>
+                <p>Pune and Delhi. Serving clients across India and worldwide</p>
+                <p>Languages: English, Hindi, Punjabi</p>
+                <p>For fees, call <a href="tel:+918625815099">+91 8625815099</a></p>
               </div>
             </div>
             <div className="social-links">
@@ -2925,6 +2928,7 @@ export default function DiaAstroWebsite() {
             <button className="footer-link" onClick={() => scrollToSection('course')}>Astrology Course</button>
             <button className="footer-link" onClick={() => scrollToSection('palm')}>Palm Reading</button>
             <a className="footer-link" href="/about-ruchi-bhardwaj">About Ruchi Bhardwaj</a>
+            <a className="footer-link" href="/astrology-course">Course Details</a>
             <button className="footer-link" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
             <button className="footer-link" onClick={() => scrollToSection('faq')}>FAQ</button>
             <button className="footer-link" onClick={() => scrollToSection('contact')}>Contact</button>

@@ -10,7 +10,8 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const business = {
   '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
   logo: `${SITE}/logo512.png`, email: 'ruchi.bhardwaj@diaastro.in', telephone: '+91-8625815099',
-  sameAs: ['https://www.instagram.com/dia.astrologer/', 'https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj' },
+  sameAs: ['https://www.instagram.com/dia.astrologer/', 'https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj', knowsLanguage: ['en', 'hi', 'pa'] },
+  areaServed: ['Pune', 'Delhi', 'India', 'Worldwide'], knowsLanguage: ['en', 'hi', 'pa'],
 };
 
 const pages = [

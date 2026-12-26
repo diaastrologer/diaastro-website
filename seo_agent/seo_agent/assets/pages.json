@@ -1,53 +1,195 @@
 [
- {"slug": "career-astrology", "nav": "Career Astrology",
+ {
+  "slug": "career-astrology",
+  "nav": "Career Astrology",
   "title": "Career Astrology Consultation by Ruchi Bhardwaj | DiaAstro",
   "description": "What Vedic astrology looks at for job changes, promotions and career direction, and how to book a consultation with Ruchi Bhardwaj.",
   "h1": "Career Astrology Consultation",
   "intro": "If you are weighing a job change, waiting on a promotion or unsure which field suits you, a career reading looks at your birth chart for patterns and timing that can help you think the decision through.",
   "sections": [
-   ["What is read in your chart", ["The tenth house and its lord describe work, status and responsibility. The sixth house is linked with service and daily effort, the second with earnings and the eleventh with gains.", "Saturn is traditionally read for discipline and long-term work, the Sun for authority, Mercury for skills and communication, and Jupiter for growth and guidance. The D10 (Dashamsa) divisional chart is used for a closer look at profession."]],
-   ["Timing: dashas and transits", ["Vedic astrology divides life into planetary periods called dashas. A period connected with the tenth house or its lord is traditionally seen as a time when career matters come forward. Transits of Saturn and Jupiter are read alongside."]],
-   ["Questions people bring", ["Should I change jobs now or wait? Is this a good time to start something of my own? Which kind of work suits my temperament? When might a promotion be more likely?"]],
-   ["What to keep ready", ["Your date, exact time and place of birth, a short note on your work history, and the one or two decisions you most want to discuss."]]
-  ]},
- {"slug": "marriage-astrology", "nav": "Marriage Astrology",
+   [
+    "What is read in your chart",
+    [
+     "The tenth house and its lord describe work, status and responsibility. The sixth house is linked with service and daily effort, the second with earnings and the eleventh with gains.",
+     "Saturn is traditionally read for discipline and long-term work, the Sun for authority, Mercury for skills and communication, and Jupiter for growth and guidance. The D10 (Dashamsa) divisional chart is used for a closer look at profession."
+    ]
+   ],
+   [
+    "Timing: dashas and transits",
+    [
+     "Vedic astrology divides life into planetary periods called dashas. A period connected with the tenth house or its lord is traditionally seen as a time when career matters come forward. Transits of Saturn and Jupiter are read alongside."
+    ]
+   ],
+   [
+    "Questions people bring",
+    [
+     "Should I change jobs now or wait? Is this a good time to start something of my own? Which kind of work suits my temperament? When might a promotion be more likely?"
+    ]
+   ],
+   [
+    "What to keep ready",
+    [
+     "Your date, exact time and place of birth, a short note on your work history, and the one or two decisions you most want to discuss."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "marriage-astrology",
+  "nav": "Marriage Astrology",
   "title": "Marriage and Relationship Astrology Consultation | DiaAstro",
   "description": "How Vedic astrology approaches marriage timing, compatibility and relationship concerns, and how to book with Ruchi Bhardwaj.",
   "h1": "Marriage and Relationship Astrology",
   "intro": "A marriage reading looks at the birth chart for how you relate to a partner, when marriage matters may come forward and where two people may need patience with each other.",
   "sections": [
-   ["What is read in your chart", ["The seventh house and its lord are the main indicators of marriage and partnership. Venus and Jupiter are read for affection and commitment, and the D9 (Navamsa) chart is studied closely."]],
-   ["Kundli matching", ["For two people, the traditional Ashtakoota method compares eight factors based on the Moon's position, for a total of 36 gunas. A score is only one input: the two full charts, and above all the two people, matter more."]],
-   ["Mangal Dosh", ["Mars placed in certain houses is called Mangal Dosh. Traditions differ on which houses count and on what cancels it, so it deserves a careful reading rather than alarm."]],
-   ["What to keep ready", ["Date, exact time and place of birth for you, and for your partner or prospective partner if you want a compatibility discussion."]]
-  ]},
- {"slug": "business-astrology", "nav": "Business Astrology",
+   [
+    "What is read in your chart",
+    [
+     "The seventh house and its lord are the main indicators of marriage and partnership. Venus and Jupiter are read for affection and commitment, and the D9 (Navamsa) chart is studied closely."
+    ]
+   ],
+   [
+    "Kundli matching",
+    [
+     "For two people, the traditional Ashtakoota method compares eight factors based on the Moon's position, for a total of 36 gunas. A score is only one input: the two full charts, and above all the two people, matter more."
+    ]
+   ],
+   [
+    "Mangal Dosh",
+    [
+     "Mars placed in certain houses is called Mangal Dosh. Traditions differ on which houses count and on what cancels it, so it deserves a careful reading rather than alarm."
+    ]
+   ],
+   [
+    "What to keep ready",
+    [
+     "Date, exact time and place of birth for you, and for your partner or prospective partner if you want a compatibility discussion."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "business-astrology",
+  "nav": "Business Astrology",
   "title": "Business Astrology and Muhurat Consultation | DiaAstro",
   "description": "What Vedic astrology considers for business ventures and choosing a muhurat to begin, with Ruchi Bhardwaj.",
   "h1": "Business Astrology and Muhurat",
   "intro": "Business consultations look at your chart for how you handle risk, partnership and growth, and at the calendar for a suitable time to begin something new.",
   "sections": [
-   ["What is read in your chart", ["The seventh house is linked with trade and partnerships, the tenth with work, the second and eleventh with money and gains. Mercury is traditionally read for commerce."]],
-   ["Choosing a muhurat", ["A muhurat is chosen from the Panchang: the tithi, weekday, nakshatra, yoga and karana, considered together with your own chart."]],
-   ["Money and markets", ["Astrology is a traditional practice and cannot predict market prices or promise profit. Please do not treat a reading as investment advice; speak to a registered financial adviser before investing."]]
-  ]},
- {"slug": "birth-chart-analysis", "nav": "Birth Chart Analysis",
+   [
+    "What is read in your chart",
+    [
+     "The seventh house is linked with trade and partnerships, the tenth with work, the second and eleventh with money and gains. Mercury is traditionally read for commerce."
+    ]
+   ],
+   [
+    "Choosing a muhurat",
+    [
+     "A muhurat is chosen from the Panchang: the tithi, weekday, nakshatra, yoga and karana, considered together with your own chart."
+    ]
+   ],
+   [
+    "Money and markets",
+    [
+     "Astrology is a traditional practice and cannot predict market prices or promise profit. Please do not treat a reading as investment advice; speak to a registered financial adviser before investing."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "birth-chart-analysis",
+  "nav": "Birth Chart Analysis",
   "title": "Birth Chart (Janam Kundli) Analysis | DiaAstro",
   "description": "Understand what a Janam Kundli shows: Lagna, Moon sign, nakshatra, houses and dashas. Make a free chart or book a reading.",
   "h1": "Birth Chart Analysis",
   "intro": "A Janam Kundli is a map of the sky at the moment and place of your birth. You can make one free on this site and book a consultation to go through it.",
   "sections": [
-   ["The parts of a chart", ["The Lagna is the sign rising at your birth and forms the first house. The Moon sign, or Rashi, and its nakshatra are central in Vedic astrology. Twelve houses cover areas of life from self and family to work and relationships."]],
-   ["Why birth time matters", ["The rising sign changes roughly every two hours, so an uncertain birth time can change the houses. Use the time on your birth record where you can."]],
-   ["Start with your free Kundli", ["The free tool on this site calculates planetary positions, nakshatra, houses and divisional charts, with no sign-up."]]
-  ]},
- {"slug": "about-ruchi-bhardwaj", "nav": "About Ruchi Bhardwaj",
-  "title": "Astrologer Ruchi Bhardwaj | DiaAstro",
-  "description": "About Ruchi Bhardwaj, the Vedic astrologer behind DiaAstro, and how to get in touch.",
+   [
+    "The parts of a chart",
+    [
+     "The Lagna is the sign rising at your birth and forms the first house. The Moon sign, or Rashi, and its nakshatra are central in Vedic astrology. Twelve houses cover areas of life from self and family to work and relationships."
+    ]
+   ],
+   [
+    "Why birth time matters",
+    [
+     "The rising sign changes roughly every two hours, so an uncertain birth time can change the houses. Use the time on your birth record where you can."
+    ]
+   ],
+   [
+    "Start with your free Kundli",
+    [
+     "The free tool on this site calculates planetary positions, nakshatra, houses and divisional charts, with no sign-up."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "about-ruchi-bhardwaj",
+  "nav": "About Ruchi Bhardwaj",
+  "title": "Vedic Astrologer Ruchi Bhardwaj, Pune & Delhi | DiaAstro",
+  "description": "Vedic astrologer Ruchi Bhardwaj serves clients in Pune, Delhi and worldwide, in English, Hindi and Punjabi. Call +91 8625815099 for fees.",
   "h1": "About Ruchi Bhardwaj",
-  "intro": "Ruchi Bhardwaj is the Vedic astrologer behind DiaAstro. She offers consultations on career, relationships, business and birth chart questions.",
+  "intro": "Ruchi Bhardwaj is the Vedic astrologer behind DiaAstro. She brings years of experience and has thousands of satisfied customers. She offers consultations on career, relationships, business and birth chart questions, and teaches Vedic astrology online.",
   "sections": [
-   ["Approach", ["No costly gemstones or rituals are recommended. Consultations can include manifestation, gratitude, visualisation and mindful intention practices."]],
-   ["Contact", ["Phone and WhatsApp: +91 8625815099. Email: ruchi.bhardwaj@diaastro.in."]]
-  ]}
+   [
+    "Languages",
+    [
+     "English, Hindi and Punjabi."
+    ]
+   ],
+   [
+    "Where clients come from",
+    [
+     "Pune, Delhi, the rest of India and overseas."
+    ]
+   ],
+   [
+    "Approach",
+    [
+     "No costly gemstones or rituals are recommended. Consultations can include manifestation, gratitude, visualisation and mindful intention practices."
+    ]
+   ],
+   [
+    "Astrology course",
+    [
+     "Live online classes in Vedic astrology, with at most 7 students in every batch."
+    ]
+   ],
+   [
+    "Contact",
+    [
+     "Phone and WhatsApp: +91 8625815099. Email: ruchi.bhardwaj@diaastro.in."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "astrology-course",
+  "nav": "Astrology Course",
+  "title": "Online Vedic Astrology Course by Ruchi Bhardwaj | DiaAstro",
+  "description": "Live online Vedic astrology classes taught by Ruchi Bhardwaj, with at most 7 students per batch. Join a running batch or start in a new one.",
+  "h1": "Online Vedic Astrology Course",
+  "intro": "Do not just get your chart read. Join live online classes taught by Ruchi Bhardwaj and learn to read it yourself.",
+  "sections": [
+   [
+    "Batches",
+    [
+     "Batches are already running for students from India, Singapore, Australia and London. Join an existing batch or start in a new one."
+    ]
+   ],
+   [
+    "Class size and format",
+    [
+     "All classes are live and online, so you can join from home. Every batch has at most 7 students, for personal attention."
+    ]
+   ],
+   [
+    "Fees and timings",
+    [
+     "Call or WhatsApp +91 8625815099 for the course fee and batch timings."
+    ]
+   ]
+  ]
+ }
 ]
