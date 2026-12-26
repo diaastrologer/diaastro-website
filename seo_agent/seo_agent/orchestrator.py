@@ -2,7 +2,7 @@
 from datetime import date
 from pathlib import Path
 
-from . import publisher, report, site
+from . import indexnow, publisher, report, site
 from .agents import analytics, competitor, content, keyword, quality, technical
 from .core import Result, log, now, read_json, write_json
 
@@ -71,10 +71,20 @@ def run(config, data_dir, snapshot=None, full=False, today=None, publish=publish
             autopilot = {"status": "failed", "reason": str(e)[-600:], "changes": []}
             log(data_dir, "autopilot failed", reason=autopilot["reason"])
 
+    # Runs after publishing, so it sends what is live now, including changes pushed by hand.
+    notify = old.get("indexnow", {"hashes": {}})
+    if config.get("autopilot") and not offline:
+        try:
+            status, sent, hashes = indexnow.submit(config["site"], notify.get("hashes", {}))
+        except Exception as e:   # never fail the run over a notification
+            status, sent, hashes = f"failed: {type(e).__name__}", [], notify.get("hashes", {})
+        notify = {"status": status, "sent": sent, "hashes": hashes}
+        log(data_dir, "indexnow", status=status, pages=len(sent))
+
     state = {"run_at": now(), "source": snapshot.get("source", "snapshot"), "agents": agents, "findings": findings,
-             "autopilot": autopilot}
+             "autopilot": autopilot, "indexnow": notify}
     write_json(data_dir / "state.json", state)
     (data_dir / "dashboard.html").write_text(report.dashboard(state), encoding="utf-8")
-    (data_dir / "report.md").write_text(report.markdown(state), encoding="utf-8")
+    (data_dir / "report.md").write_text(report.markdown(state) + f"\n\nIndexNow: {notify.get('status', 'off')}, {len(notify.get('sent', []))} pages sent.\n", encoding="utf-8")
     log(data_dir, "run finished", findings=len(findings), autopilot=autopilot["status"])
     return state
