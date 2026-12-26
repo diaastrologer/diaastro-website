@@ -2287,7 +2287,7 @@ export default function DiaAstroWebsite() {
           </div>
           <div className="course-stats">
             <div className="course-stat">
-              <strong>Max 5</strong>
+              <strong>Max 7</strong>
               <span>students in every batch, for personal attention</span>
             </div>
             <div className="course-stat">
