@@ -2223,10 +2223,6 @@ export default function DiaAstroWebsite() {
           ))}
         </svg>
         <div className="hero-content">
-          <button className="course-banner" onClick={() => scrollToSection('course')}>
-            🎓 For students: Ruchi Bhardwaj also teaches astrology
-            <b>View Online Course ›</b>
-          </button>
           <h1>Find Clarity in Career, Love, Business & Destiny</h1>
           <p className="hero-subtitle">
             Consult Astrologer Ruchi Bhardwaj for accurate predictions and powerful analysis
@@ -2240,6 +2236,9 @@ export default function DiaAstroWebsite() {
               <MessageCircle size={20} />
               Chat on WhatsApp
             </a>
+            <button className="btn btn-secondary" onClick={() => scrollToSection('course')}>
+              🎓 Learn Vedic Astrology
+            </button>
             <button onClick={() => scrollToSection('booking')} className="btn btn-secondary">
               <Calendar size={20} />
               Book Consultation
