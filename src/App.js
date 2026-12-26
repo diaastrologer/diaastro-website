@@ -1965,7 +1965,7 @@ export default function DiaAstroWebsite() {
           padding: 1rem 1.4rem;
         }
 
-        .palm-tips h4 { color: #D4AF37; font-size: 0.9rem; margin-bottom: 0.6rem; }
+        .palm-tips h3 { color: #D4AF37; font-size: 0.9rem; margin-bottom: 0.6rem; }
         .palm-tips ul { list-style: none; padding: 0; }
         .palm-tips ul li { color: rgba(255,255,255,0.55); font-size: 0.82rem; padding: 0.2rem 0; }
         .palm-tips ul li::before { content: '✦ '; color: #D4AF37; }
@@ -2224,7 +2224,7 @@ export default function DiaAstroWebsite() {
             </ul>
           </nav>
 
-          <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button className="menu-toggle" aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -2464,7 +2464,7 @@ export default function DiaAstroWebsite() {
 
           {/* Photo tips */}
           <div className="palm-tips">
-            <h4>📸 Tips for best results:</h4>
+            <h3>📸 Tips for best results:</h3>
             <ul>
               <li>Use good lighting — natural daylight works best</li>
               <li>Keep your palm flat and fully open</li>
@@ -2827,10 +2827,10 @@ export default function DiaAstroWebsite() {
               </div>
             </div>
             <div className="social-links">
-              <a href="https://www.facebook.com/profile.php?id=1015360408322903" className="social-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/profile.php?id=1015360408322903" aria-label="DiaAstro on Facebook" className="social-link" target="_blank" rel="noopener noreferrer">
                 <Facebook size={20} />
               </a>
-              <a href="https://www.instagram.com/dia.astrologer/" className="social-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.instagram.com/dia.astrologer/" aria-label="DiaAstro on Instagram" className="social-link" target="_blank" rel="noopener noreferrer">
                 <Instagram size={20} />
               </a>
             </div>
