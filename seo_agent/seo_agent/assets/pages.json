@@ -2,8 +2,8 @@
  {
   "slug": "career-astrology",
   "nav": "Career Astrology",
-  "title": "Career Astrology Consultation by Ruchi Bhardwaj | DiaAstro",
-  "description": "What Vedic astrology looks at for job changes, promotions and career direction, and how to book a consultation with Ruchi Bhardwaj.",
+  "title": "Career Astrologer for Pune & Online Clients | DiaAstro",
+  "description": "Career guidance through Vedic astrology with Ruchi Bhardwaj, for clients in Pune, Delhi and elsewhere. English, Hindi and Punjabi.",
   "h1": "Career Astrology Consultation",
   "intro": "If you are weighing a job change, waiting on a promotion or unsure which field suits you, a career reading looks at your birth chart for patterns and timing that can help you think the decision through.",
   "sections": [
@@ -30,6 +30,12 @@
     "What to keep ready",
     [
      "Your date, exact time and place of birth, a short note on your work history, and the one or two decisions you most want to discuss."
+    ]
+   ],
+   [
+    "Career guidance from Pune or anywhere",
+    [
+     "Ruchi Bhardwaj takes career questions from clients in Pune, Delhi, the rest of India and overseas, in English, Hindi and Punjabi. Call or WhatsApp +91 8625815099 to arrange a consultation and ask the fee."
     ]
    ]
   ]
@@ -125,6 +131,40 @@
   ]
  },
  {
+  "slug": "astrology-consultation-hindi-punjabi",
+  "nav": "Hindi and Punjabi Consultations",
+  "title": "Astrologer in Hindi & Punjabi, Pune and Delhi | DiaAstro",
+  "description": "Vedic astrology consultation in Hindi, Punjabi or English with Ruchi Bhardwaj, for clients in Pune, Delhi and overseas. WhatsApp +91 8625815099.",
+  "h1": "Astrology Consultation in Hindi, Punjabi and English",
+  "intro": "You can speak with Vedic astrologer Ruchi Bhardwaj in Hindi, Punjabi or English. Her clients come from Pune, Delhi, the rest of India and overseas.",
+  "sections": [
+   [
+    "How to arrange a consultation",
+    [
+     "Call or WhatsApp +91 8625815099. Say which language you prefer and what you would like to ask about."
+    ]
+   ],
+   [
+    "What to keep ready",
+    [
+     "Your date of birth, time of birth and place of birth."
+    ]
+   ],
+   [
+    "Common topics",
+    [
+     "Career, relationships and marriage, business, and birth chart questions."
+    ]
+   ],
+   [
+    "Fees",
+    [
+     "Fees are not listed online and are shared on call."
+    ]
+   ]
+  ]
+ },
+ {
   "slug": "about-ruchi-bhardwaj",
   "nav": "About Ruchi Bhardwaj",
   "title": "Vedic Astrologer Ruchi Bhardwaj, Pune & Delhi | DiaAstro",
@@ -167,9 +207,9 @@
  {
   "slug": "astrology-course",
   "nav": "Astrology Course",
-  "title": "Online Vedic Astrology Course by Ruchi Bhardwaj | DiaAstro",
-  "description": "Live online Vedic astrology classes taught by Ruchi Bhardwaj, with at most 7 students per batch. Join a running batch or start in a new one.",
-  "h1": "Online Vedic Astrology Course",
+  "title": "Small-Batch Online Vedic Astrology Classes in India | DiaAstro",
+  "description": "Live online Vedic astrology classes from India with at most 7 students per batch, taught by Ruchi Bhardwaj. Join a running batch or a new one.",
+  "h1": "Small-Batch Online Vedic Astrology Classes",
   "intro": "Do not just get your chart read. Join live online classes taught by Ruchi Bhardwaj and learn to read it yourself.",
   "sections": [
    [

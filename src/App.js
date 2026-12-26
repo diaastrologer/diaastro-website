@@ -2943,6 +2943,7 @@ export default function DiaAstroWebsite() {
             <button className="footer-link" onClick={() => scrollToSection('palm')}>Palm Reading</button>
             <a className="footer-link" href="/about-ruchi-bhardwaj">About Ruchi Bhardwaj</a>
             <a className="footer-link" href="/astrology-course">Course Details</a>
+            <a className="footer-link" href="/astrology-consultation-hindi-punjabi">Hindi and Punjabi Consultations</a>
             <button className="footer-link" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
             <button className="footer-link" onClick={() => scrollToSection('faq')}>FAQ</button>
             <button className="footer-link" onClick={() => scrollToSection('contact')}>Contact</button>

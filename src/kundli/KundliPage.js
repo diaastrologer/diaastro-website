@@ -18,7 +18,7 @@ export default function KundliPage() {
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
 
-  useEffect(() => { document.title = 'Free Janam Kundli Online | DiaAstro'; }, []);
+  useEffect(() => { document.title = 'Free Janam Kundli Online with PDF, No Sign-up | DiaAstro'; }, []);
   // Loaded here, not with @import, so a blocked font can never stop the page from opening.
   useEffect(() => {
     const link = document.createElement('link');

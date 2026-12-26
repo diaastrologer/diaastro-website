@@ -17,7 +17,7 @@ const business = {
 const pages = [
   { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro - Vedic Astrology by Ruchi Bhardwaj',
     description: 'DiaAstro - Vedic Astrology Guidance by Ruchi Bhardwaj. Consultations on career, love, marriage, business and more.' },
-  { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online | DiaAstro',
+  { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online with PDF, No Sign-up | DiaAstro',
     description: 'Make your free Janam Kundli online: Vedic birth chart, planetary positions, Nakshatra and houses from your birth date, time and place.' },
   { file: 'panchang.html', url: `${SITE}/panchang`, title: 'Aaj Ka Panchang: Rahu Kaal & Shubh Muhurat Today | DiaAstro',
     description: 'Today Panchang with Tithi, Nakshatra, Yoga, Rahu Kaal, Abhijit Muhurat and Choghadiya timings for your city.' },
