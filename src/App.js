@@ -264,7 +264,7 @@ export default function DiaAstroWebsite() {
   return (
     <div className="astro-site">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap');
 
         * {
           margin: 0;
@@ -1280,6 +1280,67 @@ export default function DiaAstroWebsite() {
           }
         }
 
+        /* Astrology Course */
+        .course-banner {
+          display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+          gap: 0.9rem; margin-bottom: 2rem; padding: 0.55rem 0.6rem 0.55rem 1.4rem;
+          border-radius: 50px; border: 1px solid rgba(231, 201, 122, 0.7);
+          background: rgba(20, 16, 58, 0.75); color: #F8F1DC; cursor: pointer;
+          font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 500;
+          box-shadow: 0 0 30px rgba(123, 63, 191, 0.45);
+        }
+        .course-banner b {
+          background: linear-gradient(135deg, #F3DC9B, #C9A44C); color: #0B0F2F;
+          border-radius: 50px; padding: 0.4rem 1.1rem; font-weight: 700;
+        }
+        .course-card {
+          max-width: 1120px; margin: 0 auto; padding: 4.5rem 3rem; text-align: center;
+          border-radius: 28px; position: relative;
+          border: 1px solid rgba(231, 201, 122, 0.55);
+          background: radial-gradient(ellipse at 50% 0%, #3F2675 0%, #1C1750 48%, #0F1236 100%);
+          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 70px rgba(123, 63, 191, 0.3);
+        }
+        .course-card::before {
+          content: ''; position: absolute; inset: 12px; pointer-events: none;
+          border: 1px solid rgba(231, 201, 122, 0.22); border-radius: 20px;
+        }
+        .course-eyebrow {
+          color: #E7C97A; font-size: 1rem; font-weight: 600;
+          letter-spacing: 4px; text-transform: uppercase;
+        }
+        .course-card h2 {
+          font-family: 'Cormorant Garamond', serif; font-weight: 700;
+          font-size: clamp(3rem, 8vw, 5.6rem); line-height: 1.2; padding-bottom: 0.1em; margin: 0.8rem 0 1rem;
+          background: linear-gradient(135deg, #FFF0C2 0%, #E7C97A 45%, #C9A44C 100%);
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .course-lead {
+          font-size: clamp(1.15rem, 2.4vw, 1.45rem); max-width: 760px;
+          margin: 0 auto 3rem; color: #EDEAF8; font-weight: 300;
+        }
+        .course-stats {
+          display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 3rem;
+          border-top: 1px solid rgba(231, 201, 122, 0.35);
+          border-bottom: 1px solid rgba(231, 201, 122, 0.35);
+        }
+        .course-stat { padding: 2rem 1rem; }
+        .course-stat + .course-stat { border-left: 1px solid rgba(231, 201, 122, 0.35); }
+        .course-stat strong {
+          display: block; font-family: 'Cormorant Garamond', serif; font-weight: 700;
+          font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; color: #F3DC9B;
+        }
+        .course-stat span { font-size: 1.1rem; color: #D9D4EE; }
+        .course-card .btn { font-size: clamp(1.1rem, 2.4vw, 1.3rem); justify-content: center; }
+        .course-fee { margin-top: 1.3rem; font-size: 1.1rem; color: #E7DDBE; }
+        @media (max-width: 768px) {
+          .course-card { padding: 3rem 1.2rem; border-radius: 20px; }
+          .course-stats { grid-template-columns: 1fr; }
+          .course-stat { padding: 1.3rem 0.5rem; }
+          .course-stat + .course-stat { border-left: 0; border-top: 1px solid rgba(231, 201, 122, 0.35); }
+          .course-card .btn { width: 100%; padding: 1rem; }
+          .course-banner { border-radius: 24px; padding: 0.9rem 1rem; }
+        }
+
         /* Booking Section */
         .booking-section {
           background: linear-gradient(145deg, rgba(26, 31, 79, 0.5), rgba(11, 15, 47, 0.7));
@@ -2007,6 +2068,33 @@ export default function DiaAstroWebsite() {
           font-size: 0.82rem;
           color: #ff8080;
         }
+
+        /* Premium finish */
+        .astro-site h1, .astro-site .section-title, .booking-section h2 {
+          font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+          letter-spacing: 0.3px;
+        }
+        .hero { overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #2A1D5C 0%, #141846 45%, #0B0F2F 100%); }
+        .hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.1; font-weight: 700; text-shadow: none;
+          background-image: linear-gradient(135deg, #FFF0C2 0%, #E7C97A 45%, #C9A44C 100%); }
+        .zodiac-wheel {
+          position: absolute; top: 50%; left: 50%; width: min(1000px, 140vw); height: min(1000px, 140vw);
+          margin: calc(min(1000px, 140vw) / -2) 0 0 calc(min(1000px, 140vw) / -2);
+          opacity: 0.13; pointer-events: none; animation: wheelTurn 240s linear infinite;
+        }
+        @keyframes wheelTurn { to { transform: rotate(360deg); } }
+        .section-title { font-size: clamp(2.6rem, 6vw, 4rem); }
+        .section-title::after {
+          content: '✦'; display: block; width: 180px; margin: 0.2rem auto 0;
+          font-size: 1rem; -webkit-text-fill-color: #E7C97A;
+          background: linear-gradient(90deg, transparent, rgba(231,201,122,0.7), transparent) center / 100% 1px no-repeat;
+        }
+        .service-card { border: 1px solid rgba(231, 201, 122, 0.28); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+        .btn { letter-spacing: 0.3px; }
+        .btn-primary { background: linear-gradient(135deg, #F3DC9B 0%, #D4AF37 55%, #C9A44C 100%); }
+        @media (prefers-reduced-motion: reduce) {
+          .zodiac-wheel, .course-card .btn { animation: none; }
+        }
       `}</style>
 
 
@@ -2068,6 +2156,7 @@ export default function DiaAstroWebsite() {
             <ul>
               <li><button className="nav-link" onClick={() => scrollToSection('home')}>Home</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('services')}>Services</button></li>
+              <li><button className="nav-link" onClick={() => scrollToSection('course')}>Learn Astrology</button></li>
               <li><a className="nav-link" href="/kundli">Free Kundli</a></li>
               <li><button className="nav-link" onClick={() => scrollToSection('palm')}>Palm Reading</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('guidance')}>AI Guidance</button></li>
@@ -2085,7 +2174,24 @@ export default function DiaAstroWebsite() {
 
       {/* Hero Section */}
       <section id="home" className="hero">
+        <svg className="zodiac-wheel" viewBox="-200 -200 400 400" aria-hidden="true">
+          <g fill="none" stroke="#E7C97A">
+            <circle r="196" /><circle r="188" strokeWidth="0.5" /><circle r="148" /><circle r="100" strokeWidth="0.5" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <line key={i} x1="0" y1="-100" x2="0" y2="-188" transform={`rotate(${i * 30})`} />
+            ))}
+          </g>
+          {['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((sign, i) => (
+            <text key={sign} y="-160" fontSize="22" fill="#E7C97A" textAnchor="middle" transform={`rotate(${i * 30 + 15})`}>
+              {sign + '\uFE0E'}
+            </text>
+          ))}
+        </svg>
         <div className="hero-content">
+          <button className="course-banner" onClick={() => scrollToSection('course')}>
+            🎓 Learn Vedic Astrology with Ruchi Bhardwaj
+            <b>Online · Max 5 per batch</b>
+          </button>
           <h1>Find Clarity in Career, Love, Business & Destiny</h1>
           <p className="hero-subtitle">
             Consult Astrologer Ruchi Bhardwaj for accurate predictions and powerful analysis
@@ -2108,6 +2214,41 @@ export default function DiaAstroWebsite() {
               Free Kundli
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Astrology Course Section */}
+      <section id="course">
+        <div className="course-card">
+          <div className="course-eyebrow">✦ Online Astrology Classes ✦</div>
+          <h2>Learn Vedic Astrology</h2>
+          <p className="course-lead">
+            Don't just get your chart read. Learn to read it yourself, in live online classes with Astrologer Ruchi Bhardwaj, for students in India and overseas.
+          </p>
+          <div className="course-stats">
+            <div className="course-stat">
+              <strong>Max 5</strong>
+              <span>students in every batch, for personal attention</span>
+            </div>
+            <div className="course-stat">
+              <strong>Online</strong>
+              <span>all batches, join from your home</span>
+            </div>
+            <div className="course-stat">
+              <strong>Worldwide</strong>
+              <span>students from India and overseas</span>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/918625815099?text=Namaste%2C%20I%20want%20to%20know%20the%20course%20fee%20and%20batch%20details%20for%20the%20online%20Astrology%20classes."
+            className="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={24} />
+            Ask Course Fee on WhatsApp
+          </a>
+          <p className="course-fee">For course fee and batch timings, WhatsApp <strong>+91 86258 15099</strong></p>
         </div>
       </section>
 
@@ -2724,6 +2865,7 @@ export default function DiaAstroWebsite() {
           <div className="footer-section">
             <h3>Quick Links</h3>
             <button className="footer-link" onClick={() => scrollToSection('services')}>Services</button>
+            <button className="footer-link" onClick={() => scrollToSection('course')}>Learn Astrology</button>
             <button className="footer-link" onClick={() => scrollToSection('palm')}>Palm Reading</button>
             <a className="footer-link" href="/about-ruchi-bhardwaj">About Ruchi Bhardwaj</a>
             <button className="footer-link" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
