@@ -1,0 +1,10 @@
+.place-input { position: relative; flex: 1 1 220px; min-width: 200px; }
+.place-input input { width: 100%; box-sizing: border-box; }
+.place-input ul { position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 0; list-style: none; max-height: 260px; overflow-y: auto; background: #14143a; border: 1px solid #D4AF37; border-radius: 10px; text-align: left; }
+.place-input li { margin: 0; }
+.place-input li button { display: block; width: 100%; text-align: left; padding: 10px 12px; background: transparent; color: #F5F5F5; border: 0; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.place-input li button:hover, .place-input li button.active { background: #2a3170; }
+.place-input .place-note { padding: 10px 12px; color: #c9c4e6; font-size: 0.85rem; }
+@media (max-width: 768px) {
+  .place-input { flex: none; width: 100%; min-width: 0; }
+}

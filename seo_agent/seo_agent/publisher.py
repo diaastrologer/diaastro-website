@@ -40,7 +40,7 @@ def browser_problems(base):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         checks = [("/", "Find Clarity", ".faq-question", ".faq-answer"),
-                  ("/kundli", "Generate Your Free Janam Kundli", ".k-primary", ".k-error")]
+                  ("/kundli", "Download Your Free Janam Kundli", ".k-primary", ".k-error")]
         checks += [(f"/{x['slug']}", x["h1"], None, None) for x in fixes.PAGES]
         for path, expect, click, result in checks:
             page, errors = browser.new_page(), []

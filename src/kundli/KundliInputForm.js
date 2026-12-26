@@ -72,7 +72,7 @@ export default function KundliInputForm({ form, set, errors, loading, slow, onSu
           <ul>{problems.map((text) => <li key={text}>{text}</li>)}</ul>
         </div>
       )}
-      <button type="submit" className="k-primary" disabled={loading}>{loading ? 'Calculating your chart…' : 'Generate My Free Kundli'}</button>
+      <button type="submit" className="k-primary" disabled={loading}>{loading ? 'Calculating your chart…' : 'Generate Kundli'}</button>
       {slow && <p className="k-note" role="status">The server is waking up. This can take about a minute.</p>}
       <p className="k-note">No sign-up. Your birth details are used only to calculate the chart and are not saved on our server.</p>
     </form>

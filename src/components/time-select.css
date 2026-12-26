@@ -1,0 +1,8 @@
+.time-select { display: flex; gap: 0.4rem; flex: 1 1 260px; min-width: 240px; }
+.time-select select { flex: 1; min-width: 0; width: 100%; color-scheme: dark; cursor: pointer; }
+.time-select select.inline-lead-input { min-width: 0; padding-left: 0.5rem; padding-right: 0.25rem; }
+.time-select option { background: #14143a; color: #F5F5F5; }
+.form-group .time-select select { padding-left: 0.6rem; padding-right: 0.25rem; }
+@media (max-width: 768px) {
+  .time-select { flex: none; width: 100%; min-width: 0; }
+}

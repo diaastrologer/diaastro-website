@@ -75,7 +75,7 @@ export default function KundliPage() {
         ) : (
           <>
             <div className="k-intro">
-              <h1>Generate Your Free Janam Kundli</h1>
+              <h1>Download Your Free Janam Kundli</h1>
               <p>Your Vedic birth chart, planetary positions, Nakshatra and houses, calculated from your date, time and place of birth.</p>
             </div>
             <KundliInputForm form={form} set={set} errors={errors} loading={loading} slow={slow} onSubmit={submit}

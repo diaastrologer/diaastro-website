@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Star, Phone, Mail, Calendar, MessageCircle, ChevronDown, Menu, X, MapPin, Facebook, Instagram } from 'lucide-react';
 import { saveLeadApi, askGuidanceApi, palmReadingApi } from './services/astroApi';
+import TimeSelect from './components/TimeSelect';
+import PlaceInput from './components/PlaceInput';
 
 // ─── Static data outside component to avoid stale closure warnings ───────────
 const TESTIMONIALS = [
@@ -2357,20 +2359,16 @@ export default function DiaAstroWebsite() {
                   value={inlineDob}
                   onChange={(e) => setInlineDob(e.target.value)}
                 />
-                <input
-                  type="time"
-                  className="inline-lead-input"
-                  placeholder="Time of Birth *"
+                <TimeSelect
                   value={inlineTob}
-                  onChange={(e) => setInlineTob(e.target.value)}
-                  title="Time of Birth"
+                  onChange={setInlineTob}
+                  selectClassName="inline-lead-input"
                 />
-                <input
-                  type="text"
-                  className="inline-lead-input"
-                  placeholder="Place of Birth (City, State) *"
+                <PlaceInput
                   value={inlinePob}
-                  onChange={(e) => setInlinePob(e.target.value)}
+                  onChange={setInlinePob}
+                  placeholder="Place of Birth (City) *"
+                  inputClassName="inline-lead-input"
                 />
                 <button
                   className="inline-lead-btn"
@@ -2537,20 +2535,16 @@ export default function DiaAstroWebsite() {
                   value={inlineDob}
                   onChange={(e) => setInlineDob(e.target.value)}
                 />
-                <input
-                  type="time"
-                  className="inline-lead-input"
-                  placeholder="Time of Birth *"
+                <TimeSelect
                   value={inlineTob}
-                  onChange={(e) => setInlineTob(e.target.value)}
-                  title="Time of Birth"
+                  onChange={setInlineTob}
+                  selectClassName="inline-lead-input"
                 />
-                <input
-                  type="text"
-                  className="inline-lead-input"
-                  placeholder="Place of Birth (City, State) *"
+                <PlaceInput
                   value={inlinePob}
-                  onChange={(e) => setInlinePob(e.target.value)}
+                  onChange={setInlinePob}
+                  placeholder="Place of Birth (City) *"
+                  inputClassName="inline-lead-input"
                 />
                 <button
                   className="inline-lead-btn"
@@ -2863,11 +2857,11 @@ export default function DiaAstroWebsite() {
               </div>
               <div className="form-group">
                 <label htmlFor="tob">Time of Birth *</label>
-                <input type="time" id="tob" required />
+                <TimeSelect id="tob" required />
               </div>
               <div className="form-group">
                 <label htmlFor="pob">Place of Birth *</label>
-                <input type="text" id="pob" required placeholder="City, State, Country" />
+                <PlaceInput id="pob" required placeholder="Start typing your city" />
               </div>
               <div className="form-group">
                 <label htmlFor="consultation">Consultation Type *</label>
