@@ -590,9 +590,15 @@ export default function DiaAstroWebsite() {
 
         .cta-buttons {
           display: flex;
-          gap: 1.5rem;
+          gap: 1rem;
           justify-content: center;
           flex-wrap: wrap;
+        }
+
+        /* five hero buttons on one line on wider screens */
+        @media (min-width: 1280px) {
+          .hero .cta-buttons { gap: 0.6rem; flex-wrap: nowrap; }
+          .hero .cta-buttons .btn { padding-left: 0.9rem; padding-right: 0.9rem; font-size: 0.95rem; white-space: nowrap; }
         }
 
         .btn {
@@ -2245,7 +2251,11 @@ export default function DiaAstroWebsite() {
             </button>
             <a href="/kundli" className="btn btn-secondary">
               <Star size={20} />
-              Free Kundli
+              Download Free Kundli
+            </a>
+            <a href="/panchang" className="btn btn-secondary">
+              <Calendar size={20} />
+              Panchang
             </a>
           </div>
         </div>
