@@ -128,6 +128,24 @@ def sitemap(repo):
     return "Updated sitemap.xml"
 
 
+def llms(repo):
+    p = repo / "public" / "llms.txt"
+    listed = "".join(f"- [{x['nav']}]({SITE}/{x['slug']}): {x['description']}\n" for x in PAGES)
+    text = ("# DiaAstro\n\n"
+            "> Vedic astrology consultations and online astrology classes by Ruchi Bhardwaj. "
+            "Languages for consultations: English, Hindi, Punjabi. Clients in Pune, Delhi, the rest of India and overseas.\n\n"
+            "Astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.\n\n"
+            f"## Pages\n\n- [Home]({SITE}/): services, FAQ and contact\n{listed}"
+            f"- [Free Janam Kundli]({SITE}/kundli): birth chart calculator\n"
+            f"- [Panchang]({SITE}/panchang): daily Tithi, Nakshatra, Rahu Kaal and Muhurat by city\n\n"
+            f"## Policies\n\n- [Privacy Policy]({SITE}/privacy)\n- [Terms of Use]({SITE}/terms)\n\n"
+            "## Contact\n\nPhone and WhatsApp: +91 8625815099 (also for fees). Email: ruchi.bhardwaj@diaastro.in\n")
+    if p.exists() and read(p) == text:
+        return None
+    p.write_text(text, encoding="utf-8")
+    return "Updated llms.txt"
+
+
 def robots(repo):
     p = repo / "public" / "robots.txt"
     s = read(p) if p.exists() else "User-agent: *\nDisallow:\n"
@@ -156,7 +174,7 @@ def page_heads(repo):
     return "Page text readable without JavaScript, canonical and social tags, structured data, real 404 page"
 
 
-FIXES = [remove_hidden_text, lighter_photo, internal_links, keep_prerendered_kundli, service_pages, sitemap, robots, page_heads]
+FIXES = [remove_hidden_text, lighter_photo, internal_links, keep_prerendered_kundli, service_pages, sitemap, llms, robots, page_heads]
 
 
 def apply_all(repo):

@@ -80,6 +80,15 @@ export default function KundliPage() {
             </div>
             <KundliInputForm form={form} set={set} errors={errors} loading={loading} slow={slow} onSubmit={submit}
               remember={remember} setRemember={setRemember} onForget={() => { store(null); setRemember(false); setForm(EMPTY); }} />
+            <section className="k-card">
+              <h2>What is a Janam Kundli?</h2>
+              <p>A Janam Kundli, or Vedic birth chart, is a map of where the Sun, Moon, planets, Rahu and Ketu were at the date, time and place of your birth. It shows the rising sign (Lagna), the twelve houses and the Moon&rsquo;s Nakshatra.</p>
+              <h2>What do you need?</h2>
+              <p>Your date of birth, time of birth and place of birth. A birth time taken from a record is best, because the rising sign changes roughly every two hours.</p>
+              <h2>What do you get?</h2>
+              <p>The D1 Rashi chart and the D9, D10, D7 and D12 divisional charts, planetary positions, the twelve houses and notes to help you read your chart. You can download it as a PDF or print it.</p>
+              <p>For a personal reading of your chart, see <a href="/birth-chart-analysis">birth chart analysis</a>.</p>
+            </section>
           </>
         )}
       </main>

@@ -74,6 +74,14 @@ export default function PanchangPage() {
             </section>
           </>
         )}
+        <section className="p-box p-about">
+          <h2>What is a Panchang?</h2>
+          <p>Panchang means five limbs: Tithi (lunar day), Vara (weekday), Nakshatra (the Moon&rsquo;s star group), Yoga and Karana. It is the traditional Hindu almanac used to choose timings.</p>
+          <h2>What is Rahu Kaal?</h2>
+          <p>The daytime from sunrise to sunset is divided into eight equal parts. One of them is Rahu Kaal, and which one depends on the weekday, so the time changes with the day and the city.</p>
+          <h2>What are Abhijit and Brahma Muhurat?</h2>
+          <p>Abhijit Muhurat is a short period around the middle of the day and is not used on Wednesday. Brahma Muhurat is the period from 96 to 48 minutes before sunrise.</p>
+        </section>
         <a className="p-cta" href="https://wa.me/918625815099?text=Namaste%2C%20I%20want%20a%20personal%20Muhurat%20consultation." target="_blank" rel="noopener noreferrer">
           Get your personal Muhurat on WhatsApp
         </a>

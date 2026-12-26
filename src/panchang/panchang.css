@@ -22,3 +22,5 @@ body { margin: 0; }
 .p-box b { color: #F3DC9B; }
 .p-cta { display: inline-block; margin-top: 0.5rem; padding: 0.9rem 1.8rem; border-radius: 50px; background: linear-gradient(135deg, #F3DC9B, #C9A44C); color: #0B0F2F; font-weight: 700; text-decoration: none; }
 .p-note { font-size: 0.85rem; color: #BDB7D8; margin-top: 1.5rem; }
+.p-about { text-align: left; }
+.p-box.p-about p { display: block; border-top: 0; padding: 0 0 1rem; }

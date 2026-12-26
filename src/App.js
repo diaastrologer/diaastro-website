@@ -402,7 +402,10 @@ export default function DiaAstroWebsite() {
           filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
         }
 
-        .logo-text h1 {
+        .logo-text .logo-name {
+          display: block;
+          line-height: 1.2;
+          letter-spacing: 0.3px;
           font-family: 'Cinzel', serif;
           font-size: 1.8rem;
           font-weight: 700;
@@ -2201,7 +2204,7 @@ export default function DiaAstroWebsite() {
               </svg>
             </div>
             <div className="logo-text">
-              <h1>Dia Astro</h1>
+              <span className="logo-name">Dia Astro</span>
               <p>VEDIC WISDOM</p>
             </div>
           </a>
@@ -2227,6 +2230,7 @@ export default function DiaAstroWebsite() {
         </div>
       </header>
 
+      <main>
       {/* Hero Section */}
       <section id="home" className="hero">
         <svg className="zodiac-wheel" viewBox="-200 -200 400 400" aria-hidden="true">
@@ -2356,6 +2360,7 @@ export default function DiaAstroWebsite() {
               <div className="inline-lead-inputs">
                 <input
                   type="text"
+                  aria-label="Your name"
                   className="inline-lead-input"
                   placeholder="Your Name *"
                   value={inlineName}
@@ -2363,6 +2368,7 @@ export default function DiaAstroWebsite() {
                 />
                 <input
                   type="tel"
+                  aria-label="Phone number, 10 digits"
                   className="inline-lead-input"
                   placeholder="Phone Number (10 digits) *"
                   value={inlinePhone}
@@ -2371,6 +2377,7 @@ export default function DiaAstroWebsite() {
                 />
                 <input
                   type="date"
+                  aria-label="Date of birth"
                   className="inline-lead-input"
                   placeholder="Date of Birth *"
                   value={inlineDob}
@@ -2435,6 +2442,7 @@ export default function DiaAstroWebsite() {
             >
               <input
                 type="file"
+                aria-label="Upload your palm photo"
                 accept="image/*"
                 onChange={(e) => handlePalmFile(e.target.files[0])}
               />
@@ -2532,6 +2540,7 @@ export default function DiaAstroWebsite() {
               <div className="inline-lead-inputs">
                 <input
                   type="text"
+                  aria-label="Your name"
                   className="inline-lead-input"
                   placeholder="Your Name *"
                   value={inlineName}
@@ -2539,6 +2548,7 @@ export default function DiaAstroWebsite() {
                 />
                 <input
                   type="tel"
+                  aria-label="Phone number, 10 digits"
                   className="inline-lead-input"
                   placeholder="Phone Number (10 digits) *"
                   value={inlinePhone}
@@ -2547,6 +2557,7 @@ export default function DiaAstroWebsite() {
                 />
                 <input
                   type="date"
+                  aria-label="Date of birth"
                   className="inline-lead-input"
                   placeholder="Date of Birth *"
                   value={inlineDob}
@@ -2589,6 +2600,7 @@ export default function DiaAstroWebsite() {
 
           <textarea
             className="guidance-textarea"
+            aria-label="Your astrology question"
             placeholder="Ask your astrology question... e.g. 'I was born on 4th January 1982 at 8 AM in Delhi. What does my chart say about my career?' Be specific for better guidance!"
             value={guidanceQuestion}
             onChange={(e) => setGuidanceQuestion(e.target.value.slice(0, 500))}
@@ -2911,6 +2923,8 @@ export default function DiaAstroWebsite() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* Footer */}
       <footer>
