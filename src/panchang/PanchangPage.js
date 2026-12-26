@@ -61,7 +61,7 @@ export default function PanchangPage() {
               ))}
             </div>
             <div className="p-rahu">
-              <span>Rahu Kaal · avoid new beginnings</span>
+              <span>Rahu Kaal</span>
               <strong>{span(data.rahu)}</strong>
             </div>
             <section className="p-box">
@@ -71,11 +71,6 @@ export default function PanchangPage() {
               {data.choghadiya.filter((c) => GOOD.includes(c.name) && c.time[0].getTime() !== rahuStart).map((c) => (
                 <p key={c.time[0].getTime()}><span>{c.name} Choghadiya</span><b>{span(c.time)}</b></p>
               ))}
-            </section>
-            <section className="p-box">
-              <h2>Other timings to avoid</h2>
-              <p><span>Yamaganda</span><b>{span(data.yamaganda)}</b></p>
-              <p><span>Gulika Kaal</span><b>{span(data.gulika)}</b></p>
             </section>
           </>
         )}
