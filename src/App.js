@@ -2249,7 +2249,7 @@ export default function DiaAstroWebsite() {
         <div className="hero-content">
           <h1>Find Clarity in Career, Love, Business & Destiny</h1>
           <p className="hero-subtitle">
-            Consult Astrologer Ruchi Bhardwaj for accurate predictions and powerful analysis
+            Consult Astrologer Ruchi Bhardwaj for thoughtful guidance and clear analysis
           </p>
           <div className="hero-highlight">
             <span className="hero-highlight-icon">✨</span>
