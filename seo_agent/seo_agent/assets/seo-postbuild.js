@@ -97,4 +97,4 @@ for (const file of fs.readdirSync(build)) {
 }
 
 // Lets the agent see which commit is live.
-fs.writeFileSync(path.join(build, 'seo-version.txt'), process.env.COMMIT_REF || 'local');
+fs.writeFileSync(path.join(build, 'seo-version.txt'), process.env.COMMIT_REF || process.env.CF_PAGES_COMMIT_SHA || 'local');
