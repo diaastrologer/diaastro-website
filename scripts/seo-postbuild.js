@@ -17,7 +17,7 @@ const business = {
 
 const pages = [
   { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro | Vedic Astrologer Ruchi Bhardwaj in Kharadi, Pune',
-    description: 'Vedic astrologer Ruchi Bhardwaj, Office 308, Zen Square, Kharadi, Pune. Career, marriage and business consultations, online or in Pune. +91 86258 15099.' },
+    description: 'Vedic astrologer Ruchi Bhardwaj, Kharadi office, Pune. Career, marriage and business consultations for clients across India and worldwide. +91 86258 15099.' },
   { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online with PDF, No Sign-up | DiaAstro',
     description: 'Make your free Janam Kundli online: Vedic birth chart, planetary positions, Nakshatra and houses from your birth date, time and place.' },
   { file: 'panchang.html', url: `${SITE}/panchang`, title: 'Aaj Ka Panchang: Rahu Kaal & Shubh Muhurat Today | DiaAstro',

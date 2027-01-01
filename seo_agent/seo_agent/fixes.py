@@ -48,7 +48,7 @@ def page_html(page):
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/Ruchi_Bhardwaj.jpg"><link rel="icon" href="/favicon.ico">'
             f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>'
             f'<style>{CSS}</style></head><body><header><a href="/">DiaAstro home</a></header><main><h1>{e(page["h1"])}</h1>{photo}'
-            f'<p>{e(page["intro"])}</p>{body}<p>Office: {OFFICE}</p><p>Fees are shared on call: <a href="tel:+918625815099">+91 8625815099</a></p><p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
+            f'<p>{e(page["intro"])}</p>{body}<p>Kharadi office: {OFFICE}. We serve clients across India and worldwide.</p><p>Fees are shared on call: <a href="tel:+918625815099">+91 8625815099</a></p><p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
             f'<p><small>Vedic astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.</small></p>'
             f'</main><footer><nav>{links}<a href="/kundli">Free Janam Kundli</a></nav></footer></body></html>\n')
 
@@ -138,14 +138,14 @@ def llms(repo):
     listed = "".join(f"- [{x['nav']}]({SITE}/{x['slug']}): {x['description']}\n" for x in PAGES)
     text = ("# DiaAstro\n\n"
             "> Vedic astrology consultations and online astrology classes by Ruchi Bhardwaj. "
-            "Languages for consultations: English, Hindi, Punjabi. Clients in Pune, Delhi, the rest of India and overseas.\n\n"
+            "Languages for consultations: English, Hindi, Punjabi. We serve clients across India and worldwide.\n\n"
             "Astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.\n\n"
             f"## Pages\n\n- [Home]({SITE}/): services, FAQ and contact\n{listed}"
             f"- [Free Janam Kundli]({SITE}/kundli): birth chart calculator\n"
             f"- [Panchang]({SITE}/panchang): daily Tithi, Nakshatra, Rahu Kaal and Muhurat by city\n\n"
             f"## Policies\n\n- [Privacy Policy]({SITE}/privacy)\n- [Terms of Use]({SITE}/terms)\n\n"
             "## Contact\n\nPhone and WhatsApp: +91 8625815099 (also for fees). Email: ruchi.bhardwaj@diaastro.in\n\n"
-            f"Office: {OFFICE}\n")
+            f"Kharadi office: {OFFICE}. We serve clients across India and worldwide.\n")
     if p.exists() and read(p) == text:
         return None
     p.write_text(text, encoding="utf-8")

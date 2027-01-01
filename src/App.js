@@ -248,7 +248,7 @@ export default function DiaAstroWebsite() {
     },
     {
       question: "Where is DiaAstro located?",
-      answer: "Ruchi Bhardwaj's DiaAstro office is at Office 308, Zen Square, Kharadi, Pune 411014. Consultations are also available online. Call or WhatsApp +91 8625815099."
+      answer: "Ruchi Bhardwaj's DiaAstro office is at Office 308, Zen Square, Kharadi, Pune 411014. We serve clients across India and worldwide, with consultations online too. Call or WhatsApp +91 8625815099."
     },
     {
       question: "What information do I need for an accurate reading?",
@@ -2829,8 +2829,8 @@ export default function DiaAstroWebsite() {
               <MapPin size={24} />
               <div className="contact-details">
                 <h3>Location</h3>
-                <p>Office 308, Zen Square, Kharadi, Pune 411014</p>
-                <p>Pune and Delhi. Serving clients across India and worldwide</p>
+                <p>Kharadi office: Office 308, Zen Square, Kharadi, Pune 411014</p>
+                <p>We serve clients across India and worldwide</p>
                 <p>Languages: English, Hindi, Punjabi</p>
                 <p>For fees, call <a href="tel:+918625815099">+91 8625815099</a></p>
               </div>
