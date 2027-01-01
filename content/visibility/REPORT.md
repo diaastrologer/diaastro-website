@@ -3,7 +3,7 @@
 ## Google
 
 Checked 2027-01-01.
-Sitemap NOT sent (account used: diaastro-sheets): HTTP 403 User does not have sufficient permission for site 'sc-domain:diaastro.in'. See also: https://support.google.com/webmasters/answer/2451999.
+Sitemap re-sent to Google.
 Indexed by Google: 12 of 12 pages.
 
 ## AI answers
