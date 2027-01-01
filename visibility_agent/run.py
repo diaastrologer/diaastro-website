@@ -49,7 +49,8 @@ def google_report(session, urls):
     lines = []
     sitemap = quote(f"{SITE}/sitemap.xml", safe="")
     sent = session.put(f"https://www.googleapis.com/webmasters/v3/sites/{quote(GSC_SITE, safe='')}/sitemaps/{sitemap}", timeout=60)
-    lines.append("Sitemap re-sent to Google." if sent.status_code in (200, 204) else f"Sitemap NOT sent: {why(sent)}")
+    account = getattr(getattr(session, "credentials", None), "service_account_email", "unknown").split("@")[0]
+    lines.append("Sitemap re-sent to Google." if sent.status_code in (200, 204) else f"Sitemap NOT sent (account used: {account}): {why(sent)}")
     indexed, missing = 0, []
     for url in urls[:100]:
         reply = session.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
