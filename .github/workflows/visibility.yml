@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # a re-run must start from the newest report, not the old commit
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
@@ -37,5 +39,5 @@ jobs:
           git config user.name "DiaAstro Visibility Agent"
           git config user.email "seo-agent@diaastro.in"
           git commit -m "Visibility agent: daily report"
-          git pull --rebase
+          git pull --rebase -X theirs   # if the report changed meanwhile, keep the newer one
           git push origin main
