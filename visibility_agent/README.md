@@ -12,3 +12,6 @@ Never commit the file or paste it into a chat. Delete the downloaded copy afterw
 
 ## AI answer check
 Uses `GEMINI_API_KEY`. Google Search grounding on Gemini 3 models needs billing enabled on the key's project.
+
+## Google reviews and posts
+The report holds a review request and a post to paste. To fill in your link: GitHub > Settings > Secrets and variables > Actions > Variables > New repository variable, name `REVIEW_LINK`.

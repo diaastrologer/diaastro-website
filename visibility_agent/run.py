@@ -128,6 +128,23 @@ def section(text, title):
     return match[1].strip().splitlines() if match else ["Not checked yet."]
 
 
+def profile_kit(root, review_link):
+    """Things Ruchi ji pastes herself: Google gives no open access to manage a profile by program."""
+    lines = ["**Review request** (send only to people who have consulted or studied with you, happy or not; no rewards):", "",
+             "> Namaste! Thank you for consulting DiaAstro. If you have a minute, please share your honest experience on Google. "
+             f"It helps others find us: {review_link or '[add the REVIEW_LINK variable, see visibility_agent/README.md]'}", "",
+             "**This week's Google profile post** (Google Business Profile > Add update):", ""]
+    articles = []
+    for path in (root / "content" / "blog" / "published").glob("*.md"):
+        head = path.read_text(encoding="utf-8").partition("\n---\n")[0]
+        fields = dict((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in head.splitlines()))
+        articles.append((fields.get("date", ""), path.stem, fields.get("title", ""), fields.get("description", "")))
+    if not articles:
+        return lines + ["> No article published yet."]
+    _, slug, title, description = max(articles)
+    return lines + [f"> {title}. {description} Read more: {SITE}/blog/{slug}"]
+
+
 def main(root=ROOT):
     out = root / "content" / "visibility"
     out.mkdir(parents=True, exist_ok=True)
@@ -151,7 +168,8 @@ def main(root=ROOT):
         ai = (ai_report(root, questions, lambda q: ask_gemini(q, key), str(today.date())) if key
               else ["AI check could not run: GEMINI_API_KEY is not set."])
 
-    report = "# Visibility report\n\n## Google\n\n" + "\n".join(google) + "\n\n## AI answers\n\n" + "\n".join(ai) + "\n"
+    report = "# Visibility report\n\n## Google\n\n" + "\n".join(google) + "\n\n## AI answers\n\n" + "\n".join(ai)
+    report += "\n\n## Google profile and reviews\n\n" + "\n".join(profile_kit(root, os.environ.get("REVIEW_LINK"))) + "\n"
     report_file.write_text(report, encoding="utf-8")
     print(report)
 

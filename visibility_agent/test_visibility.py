@@ -37,6 +37,16 @@ class Tests(unittest.TestCase):
         self.assertTrue(run.judge("What is DiaAstro?", "It is a practice.", ["diaastro.in"])["found"])
         self.assertTrue(run.judge("Astrologer in Kharadi?", "Try Ruchi Bhardwaj.", [])["found"])
 
+    def test_profile_kit_uses_newest_article(self):
+        root = Path(tempfile.mkdtemp())
+        folder = root / "content/blog/published"
+        folder.mkdir(parents=True)
+        (folder / "old.md").write_text("title: Old\ndescription: O\ndate: 2027-01-01\n---\nx", encoding="utf-8")
+        (folder / "new.md").write_text("title: New\ndescription: N\ndate: 2027-01-04\n---\nx", encoding="utf-8")
+        text = "\n".join(run.profile_kit(root, "https://g.page/r/abc/review"))
+        self.assertIn("/blog/new", text)
+        self.assertIn("g.page/r/abc", text)
+
     def test_report_and_history(self):
         root = Path(tempfile.mkdtemp())
         lines = run.ai_report(root, ["Astrologer?"], lambda q: ("Someone else", ["justdial.com"]), "2027-01-04")
