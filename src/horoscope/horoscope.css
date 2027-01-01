@@ -1,0 +1,14 @@
+.h-date { text-align: center; color: #FFD700; font-size: 1.2rem; margin-bottom: 1.6rem; }
+.h-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; max-width: 1150px; margin: 0 auto; }
+.h-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 6px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, .35); background: linear-gradient(160deg, #222963, #11163b); color: #F6F1E4; font: inherit; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.h-card:hover, .h-card[aria-pressed="true"] { transform: translateY(-4px); border-color: #FFD700; box-shadow: 0 8px 26px rgba(255, 215, 0, .25); }
+.h-card strong { font-size: 1.2rem; } .h-card > span:last-child { font-size: 1rem; color: #cfc8b4; }
+.h-symbol { display: flex; align-items: center; justify-content: center; width: 86px; height: 86px; border-radius: 50%; font-size: 46px; color: #0B0F2F; background: radial-gradient(circle at 35% 30%, #ffe88a, #D4AF37 70%); border: 4px double #0B0F2F; box-shadow: 0 0 0 2px #D4AF37; }
+.h-box { scroll-margin-top: 130px; max-width: 760px; margin: 28px auto 0; padding: 28px; border-radius: 22px; border: 1px solid #D4AF37; background: rgba(26, 31, 79, .85); color: #F6F1E4; font-size: 1.15rem; line-height: 1.7; text-align: center; }
+.h-box h3 { color: #FFD700; font-size: 1.9rem; margin: 0 0 6px; }
+.h-tone { display: inline-block; padding: 4px 18px; border-radius: 30px; font-weight: 700; color: #0B0F2F; background: #FFD700; }
+.h-tone.good { background: #7ee0a1; } .h-tone.care { background: #ffb38a; }
+.h-box dl { text-align: left; margin: 18px 0 22px; } .h-box dl div { padding: 10px 0; border-top: 1px solid rgba(212, 175, 55, .25); } .h-box dt { color: #FFD700; font-weight: 700; } .h-box dd { margin: 0; }
+.h-note { max-width: 760px; margin: 22px auto 0; text-align: center; color: #cfc8b4; font-size: 1rem; } .h-note a { color: #FFD700; }
+@media (max-width: 1000px) { .h-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .h-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .h-symbol { width: 64px; height: 64px; font-size: 34px; } .h-card strong { font-size: 1rem; } }

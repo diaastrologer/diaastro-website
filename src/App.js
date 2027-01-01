@@ -3,6 +3,7 @@ import { Star, Phone, Mail, Calendar, MessageCircle, ChevronDown, Menu, X, MapPi
 import { saveLeadApi, askGuidanceApi, palmReadingApi } from './services/astroApi';
 import TimeSelect from './components/TimeSelect';
 import PlaceInput from './components/PlaceInput';
+import HoroscopeSection from './horoscope/HoroscopeSection';
 
 // ─── Static data outside component to avoid stale closure warnings ───────────
 const TESTIMONIALS = [
@@ -2212,6 +2213,7 @@ export default function DiaAstroWebsite() {
           <nav className={isMenuOpen ? 'open' : ''}>
             <ul>
               <li><button className="nav-link" onClick={() => scrollToSection('home')}>Home</button></li>
+              <li><button className="nav-link" onClick={() => scrollToSection('horoscope')}>Horoscope</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('services')}>Services</button></li>
               <li><button className="nav-link" onClick={() => scrollToSection('course')}>Astrology Course</button></li>
               <li><a className="nav-link" href="/kundli">Free Kundli</a></li>
@@ -2278,6 +2280,8 @@ export default function DiaAstroWebsite() {
           </div>
         </div>
       </section>
+
+      <HoroscopeSection />
 
       {/* Astrology Course Section */}
       <section id="course">

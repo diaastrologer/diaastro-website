@@ -1,0 +1,11 @@
+.lj-button { position: fixed; left: 20px; bottom: 24px; z-index: 1001; display: flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border-radius: 50px; border: 3px solid #D4AF37; background: #3d0c1b; color: #fff; font-family: 'Poppins', sans-serif; text-decoration: none; animation: ljGlow 2.4s ease-in-out infinite; }
+@keyframes ljGlow { 0%, 100% { box-shadow: 0 0 8px rgba(255, 215, 0, .45); } 50% { box-shadow: 0 0 28px 8px rgba(255, 215, 0, .7); } }
+.lj-photo { position: relative; width: 58px; height: 58px; flex: none; }
+/* Zoomed to Ruchi ji's face. */
+.lj-photo b { display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #FFD700; background-position: 34% 46%; background-size: 240%; }
+.lj-photo i { position: absolute; top: 0; right: 0; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #2ee65a; border: 2px solid #3d0c1b; animation: ljLive 1.6s ease-out infinite; }
+@keyframes ljLive { 0% { box-shadow: 0 0 0 0 rgba(46, 230, 90, .9); } 100% { box-shadow: 0 0 0 10px rgba(46, 230, 90, 0); } }
+.lj-text { display: flex; flex-direction: column; line-height: 1.35; } .lj-text strong { font-size: 18px; } .lj-text span { font-size: 15px; color: #ffe08a; }
+@media (max-width: 600px) { .lj-button { left: 12px; bottom: 16px; padding: 5px 14px 5px 5px; gap: 8px; } .lj-photo { width: 46px; height: 46px; } .lj-text strong { font-size: 15px; } .lj-text span { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .lj-button, .lj-photo i { animation: none; } .lj-button { box-shadow: 0 0 18px 4px rgba(255, 215, 0, .55); } }
+@media print { .lj-button { display: none; } }
