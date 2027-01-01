@@ -145,6 +145,7 @@ def publish(root, today):
         return None, notes
     post = ready[0]
     post["date"] = today.isoformat()
+    (root / "content" / "blog" / "published").mkdir(parents=True, exist_ok=True)   # git does not keep empty folders
     (root / "content" / "blog" / "published" / post["path"].name).write_text(dump(post), encoding="utf-8")
     post["path"].unlink()
     published.append(post)
@@ -202,6 +203,7 @@ def write_draft(root, ask):
                   "Reply with PASS, or FAIL and the reason.\n\n" + post["title"] + "\n" + post["body"])
     if not verdict.strip().upper().startswith("PASS"):
         raise RuntimeError(f"{topic['slug']} failed the review: {verdict.strip()[:200]}")
+    (root / "content" / "blog" / "drafts").mkdir(parents=True, exist_ok=True)
     (root / "content" / "blog" / "drafts" / f"{topic['slug']}.md").write_text(dump(post), encoding="utf-8")
     return topic["slug"]
 

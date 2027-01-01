@@ -25,6 +25,12 @@ def draft(root, slug, hold="no", note="", body=BODY):
 
 
 class BlogTests(unittest.TestCase):
+    def test_first_ever_publish_in_a_fresh_checkout(self):
+        root = site()
+        (root / "content/blog/published").rmdir()   # git does not keep empty folders
+        draft(root, "a")
+        self.assertEqual(run.publish(root, date(2027, 1, 5))[0], "a")
+
     def test_held_draft_stays_back(self):
         root = site()
         draft(root, "a", hold="yes")
