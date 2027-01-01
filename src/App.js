@@ -2837,7 +2837,7 @@ export default function DiaAstroWebsite() {
               </div>
             </div>
             <div className="social-links">
-              <a href="https://www.facebook.com/profile.php?id=1015360408322903" aria-label="DiaAstro on Facebook" className="social-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/" aria-label="DiaAstro on Facebook" className="social-link" target="_blank" rel="noopener noreferrer">
                 <Facebook size={20} />
               </a>
               <a href="https://www.instagram.com/dia.astrologer/" aria-label="DiaAstro on Instagram" className="social-link" target="_blank" rel="noopener noreferrer">
@@ -2982,7 +2982,7 @@ export default function DiaAstroWebsite() {
 
       {/* Facebook Float Button */}
       <a
-        href="https://www.facebook.com/profile.php?id=1015360408322903"
+        href="https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/"
         className="facebook-float"
         target="_blank"
         rel="noopener noreferrer"
