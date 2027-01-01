@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './horoscope.css';
 
 const TONE = { good: 'Supportive day', steady: 'Steady day', care: 'Go gently' };
@@ -14,6 +14,13 @@ export default function HoroscopeSection() {
     import('./calc').then((m) => { if (live) setData(m.horoscope()); });
     return () => { live = false; };
   }, []);
+
+  // Scroll to the reading only when a sign is chosen, not on every re-render
+  // (the page re-renders while the visitor scrolls).
+  const box = useRef(null);
+  useEffect(() => {
+    if (picked !== null) box.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  }, [picked]);
 
   const sign = data && picked !== null ? data.signs[picked] : null;
   return (
@@ -34,7 +41,7 @@ export default function HoroscopeSection() {
           </div>
           <div className="h-detail" aria-live="polite">
             {sign && (
-              <div className="h-box" ref={(el) => el && el.scrollIntoView?.({ behavior: 'smooth', block: 'start' })}>
+              <div className="h-box" ref={box}>
                 <h3>{sign.name} · {sign.devanagari}</h3>
                 <p className={`h-tone ${sign.tone}`}>{TONE[sign.tone]}</p>
                 <p>{sign.day}</p>
