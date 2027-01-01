@@ -1,7 +1,7 @@
 title: How to Prepare for Your First Astrology Consultation
 description: What details to bring, how to frame your questions and what to expect from a Vedic astrology consultation.
 hold: no
-date: 
+date: 2027-01-01
 ruchi_note: 
 ---
 A first consultation is easier and more useful when you arrive prepared. You do not need to know any astrology.
