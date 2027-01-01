@@ -1,0 +1,40 @@
+name: DiaAstro visibility
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 10:00 India time, after the blog and SEO agents
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seo-autopilot
+jobs:
+  visibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install "requests>=2.31" "google-auth>=2.29"
+      - run: python -m unittest discover -s visibility_agent
+      - name: Check Google and AI answers
+        env:
+          GSC_KEY: ${{ secrets.GSC_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUN_AI_CHECK: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
+        run: |
+          if [ -n "$GSC_KEY" ]; then
+            printf '%s' "$GSC_KEY" > "$RUNNER_TEMP/gsc-key.json"
+            export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/gsc-key.json"
+          fi
+          python visibility_agent/run.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Save
+        run: |
+          git add -A content/visibility
+          git diff --cached --quiet && exit 0
+          git config user.name "DiaAstro Visibility Agent"
+          git config user.email "seo-agent@diaastro.in"
+          git commit -m "Visibility agent: daily report"
+          git pull --rebase
+          git push origin main
