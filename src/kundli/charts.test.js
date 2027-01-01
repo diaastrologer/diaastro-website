@@ -28,3 +28,13 @@ test('planets are listed Sun to Saturn whatever order the server sends', () => {
   expect(chartList({ ...base, ashtakavarga: { sarva, bhinna } }).slice(3).map((c) => c.label.split(' ')[0]))
     .toEqual(['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']);
 });
+
+test('each chart shows its own degrees', () => {
+  const k = { planets: [{ name: 'Sun', longitude: 12.5 }], ascendant: { longitude: 40 }, vargas: { d1: varga, d9: varga, d30: varga } };
+  const [d1, d9, d30] = chartList(k);
+  expect(d1.varga.degrees).toEqual({ Sun: 12.5, Asc: 10 });
+  expect(d9.varga.degrees.Sun).toBeCloseTo(22.5);
+  expect(d30.varga.degrees.Sun).toBeCloseTo(9.375); // Sun: 10 to 18 degrees of an odd sign
+  render(<ChartSection kundli={k} style="north" onStyle={() => {}} />);
+  expect(screen.getByRole('img').textContent).toContain('Su 12°30′');
+});

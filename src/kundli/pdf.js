@@ -22,7 +22,7 @@ export async function downloadPdf(k, style) {
   const size = 120; const left = 45; const top = 90; const s = size / 400;
   write(`Lagna chart (D1, ${style === 'south' ? 'South' : 'North'} Indian)`, 105, 87, 12, true, 'center');
   const retro = k.planets.filter((p) => p.retrograde && p.name !== 'Rahu' && p.name !== 'Ketu').map((p) => p.name);
-  const { lines, texts } = chartShapes(style, k.vargas.d1, retro);
+  const { lines, texts } = chartShapes(style, chartList(k)[0].varga, retro);
   doc.setDrawColor(150, 120, 40);
   lines.forEach(([a, b, c, d]) => doc.line(left + a * s, top + b * s, left + c * s, top + d * s));
   texts.forEach((t) => write(t.t, left + t.x * s, top + t.y * s, t.size * s * 2.83, t.bold, 'center'));
@@ -30,8 +30,8 @@ export async function downloadPdf(k, style) {
   chartList(k).filter((c) => c.key !== 'd1').forEach((c, n) => {
     const cell = n % 6;
     if (cell === 0) { doc.addPage(); write('Charts', 14, 14, 14, true); }
-    const x0 = 14 + (cell % 2) * 97; const y0 = 30 + Math.floor(cell / 2) * 88; const f = 74 / 400;
-    write(c.label, x0 + 37, y0 - 5, 11, true, 'center');
+    const x0 = 17 + (cell % 2) * 94; const y0 = 28 + Math.floor(cell / 2) * 89; const f = 82 / 400;
+    write(c.label, x0 + 41, y0 - 4, 11, true, 'center');
     const shapes = chartShapes(style, c.varga, c.retrograde);
     shapes.lines.forEach(([a, b, cx, d]) => doc.line(x0 + a * f, y0 + b * f, x0 + cx * f, y0 + d * f));
     shapes.texts.forEach((t) => write(t.t, x0 + t.x * f, y0 + t.y * f, t.size * f * 2.83, t.bold, 'center'));
