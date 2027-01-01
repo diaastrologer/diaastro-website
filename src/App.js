@@ -247,6 +247,10 @@ export default function DiaAstroWebsite() {
       answer: "Muhurat is the traditionally auspicious time for an important activity. It is chosen by looking at the Tithi (lunar day), Nakshatra, Yoga, Karana and planetary positions. It offers a favourable time according to tradition; it cannot guarantee an outcome."
     },
     {
+      question: "Where is DiaAstro located?",
+      answer: "Ruchi Bhardwaj's DiaAstro office is at Office 308, Zen Square, Kharadi, Pune 411014. Consultations are also available online. Call or WhatsApp +91 8625815099."
+    },
+    {
       question: "What information do I need for an accurate reading?",
       answer: "For precise predictions, provide: exact date of birth, accurate time of birth (check birth certificate), and place of birth. Even a few minutes' difference in birth time can change predictions. If time is unknown, we use Prashna Kundli (question chart) methods, though slightly less detailed."
     }
@@ -3031,7 +3035,7 @@ function FAQItem({ question, answer }) {
           }} 
         />
       </div>
-      {isOpen && <div className="faq-answer">{answer}</div>}
+      <div className="faq-answer" hidden={!isOpen}>{answer}</div>
     </div>
   );
 }

@@ -18,6 +18,11 @@ CSS = ("body{margin:0;background:#0B0F2F;color:#F6F1E4;font:18px/1.7 system-ui,s
        "footer{border-top:1px solid #D4AF3755;font-size:.95rem}")
 
 
+OFFICE = "Office 308, Zen Square, Kharadi, Pune 411014"
+PLACE = {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "Office 308, Zen Square, Vitthal Nagar, Kharadi",
+         "addressLocality": "Pune", "addressRegion": "Maharashtra", "postalCode": "411014", "addressCountry": "IN"}}
+
+
 def page_html(page):
     url = f"{SITE}/{page['slug']}"
     e = escape
@@ -28,7 +33,7 @@ def page_html(page):
     org = {"@type": "Organization", "name": "DiaAstro", "url": SITE + "/"}
     if page["slug"] == "about-ruchi-bhardwaj":
         graph.append({"@type": "Person", "name": "Ruchi Bhardwaj", "jobTitle": "Vedic Astrologer", "url": url,
-                      "image": SITE + "/Ruchi_Bhardwaj.jpg", "knowsLanguage": ["en", "hi", "pa"], "worksFor": org})
+                      "image": SITE + "/Ruchi_Bhardwaj.jpg", "knowsLanguage": ["en", "hi", "pa"], "worksFor": org, "workLocation": PLACE})
     elif page["slug"] == "astrology-course":
         graph.append({"@type": "Course", "name": page["h1"], "description": page["description"], "url": url, "provider": org})
     else:
@@ -43,7 +48,7 @@ def page_html(page):
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/Ruchi_Bhardwaj.jpg"><link rel="icon" href="/favicon.ico">'
             f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>'
             f'<style>{CSS}</style></head><body><header><a href="/">DiaAstro home</a></header><main><h1>{e(page["h1"])}</h1>{photo}'
-            f'<p>{e(page["intro"])}</p>{body}<p>Fees are shared on call: <a href="tel:+918625815099">+91 8625815099</a></p><p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
+            f'<p>{e(page["intro"])}</p>{body}<p>Office: {OFFICE}</p><p>Fees are shared on call: <a href="tel:+918625815099">+91 8625815099</a></p><p><a class="cta" href="{WHATSAPP}">Book on WhatsApp</a><a class="cta" href="/kundli">Free Kundli</a></p>'
             f'<p><small>Vedic astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.</small></p>'
             f'</main><footer><nav>{links}<a href="/kundli">Free Janam Kundli</a></nav></footer></body></html>\n')
 
@@ -139,7 +144,8 @@ def llms(repo):
             f"- [Free Janam Kundli]({SITE}/kundli): birth chart calculator\n"
             f"- [Panchang]({SITE}/panchang): daily Tithi, Nakshatra, Rahu Kaal and Muhurat by city\n\n"
             f"## Policies\n\n- [Privacy Policy]({SITE}/privacy)\n- [Terms of Use]({SITE}/terms)\n\n"
-            "## Contact\n\nPhone and WhatsApp: +91 8625815099 (also for fees). Email: ruchi.bhardwaj@diaastro.in\n")
+            "## Contact\n\nPhone and WhatsApp: +91 8625815099 (also for fees). Email: ruchi.bhardwaj@diaastro.in\n\n"
+            f"Office: {OFFICE}\n")
     if p.exists() and read(p) == text:
         return None
     p.write_text(text, encoding="utf-8")

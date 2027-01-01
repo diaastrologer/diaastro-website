@@ -8,15 +8,16 @@ const template = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const business = {
-  '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
+  '@type': 'ProfessionalService', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
   logo: `${SITE}/logo512.png`, email: 'ruchi.bhardwaj@diaastro.in', telephone: '+91-8625815099',
   sameAs: ['https://www.instagram.com/dia.astrologer/', 'https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj', knowsLanguage: ['en', 'hi', 'pa'] },
+  address: { '@type': 'PostalAddress', streetAddress: 'Office 308, Zen Square, Vitthal Nagar, Kharadi', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
   areaServed: ['Pune', 'Delhi', 'India', 'Worldwide'], knowsLanguage: ['en', 'hi', 'pa'],
 };
 
 const pages = [
-  { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro - Vedic Astrology by Ruchi Bhardwaj',
-    description: 'DiaAstro - Vedic Astrology Guidance by Ruchi Bhardwaj. Consultations on career, love, marriage, business and more.' },
+  { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro | Vedic Astrologer Ruchi Bhardwaj in Kharadi, Pune',
+    description: 'Vedic astrologer Ruchi Bhardwaj, Office 308, Zen Square, Kharadi, Pune. Career, marriage and business consultations, online or in Pune. +91 86258 15099.' },
   { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online with PDF, No Sign-up | DiaAstro',
     description: 'Make your free Janam Kundli online: Vedic birth chart, planetary positions, Nakshatra and houses from your birth date, time and place.' },
   { file: 'panchang.html', url: `${SITE}/panchang`, title: 'Aaj Ka Panchang: Rahu Kaal & Shubh Muhurat Today | DiaAstro',
