@@ -1,3 +1,5 @@
 [build]
   publish = "build"
   command = "npm run build"
+  # Drafts and approvals live in content/. A change only there does not use a deploy.
+  ignore = '''[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ":(exclude)content"'''

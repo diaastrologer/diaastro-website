@@ -121,13 +121,28 @@ def remove_hidden_text(repo):
     return "Removed hidden keyword text"
 
 
+def blog_posts(repo):
+    """Titles and addresses of published blog articles (see blog_agent/run.py)."""
+    out = []
+    for path in sorted((Path(repo) / "content" / "blog" / "published").glob("*.md")):
+        title = next((l[6:].strip() for l in path.read_text(encoding="utf-8").splitlines() if l.startswith("title:")), path.stem)
+        out.append((title, f"{SITE}/blog/{path.stem}"))
+    return out
+
+
 def sitemap(repo):
     p = repo / "public" / "sitemap.xml"
     wanted = [SITE + "/", SITE + "/kundli", SITE + "/panchang"] + [f"{SITE}/{x['slug']}" for x in PAGES]
+    posts = blog_posts(repo)
+    if posts:
+        wanted += [SITE + "/blog/"] + [url for _, url in posts]
     if p.exists() and re.findall(r"<loc>(.*?)</loc>", read(p)) == wanted:
         return None
     today = date.today().isoformat()
-    urls = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in wanted)
+    old = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", read(p))) if p.exists() else {}
+    if posts:
+        old.pop(SITE + "/blog/", None)   # the blog list changes with every new article
+    urls = "".join(f"  <url><loc>{u}</loc><lastmod>{old.get(u, today)}</lastmod></url>\n" for u in wanted)
     p.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                  + urls + "</urlset>\n", encoding="utf-8")
     return "Updated sitemap.xml"
@@ -142,7 +157,8 @@ def llms(repo):
             "Astrology is a traditional interpretive practice. It does not guarantee outcomes and is not medical, legal or financial advice.\n\n"
             f"## Pages\n\n- [Home]({SITE}/): services, FAQ and contact\n{listed}"
             f"- [Free Janam Kundli]({SITE}/kundli): birth chart calculator\n"
-            f"- [Panchang]({SITE}/panchang): daily Tithi, Nakshatra, Rahu Kaal and Muhurat by city\n\n"
+            f"- [Panchang]({SITE}/panchang): daily Tithi, Nakshatra, Rahu Kaal and Muhurat by city\n"
+            + "".join(f"- [{t}]({u}): article by Ruchi Bhardwaj\n" for t, u in blog_posts(repo)) + "\n"
             f"## Policies\n\n- [Privacy Policy]({SITE}/privacy)\n- [Terms of Use]({SITE}/terms)\n\n"
             "## Contact\n\nPhone and WhatsApp: +91 8625815099 (also for fees). Email: ruchi.bhardwaj@diaastro.in\n\n"
             f"Kharadi office: {OFFICE}. We serve clients across India and worldwide.\n")

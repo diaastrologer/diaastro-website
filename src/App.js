@@ -4,6 +4,7 @@ import { saveLeadApi, askGuidanceApi, palmReadingApi } from './services/astroApi
 import TimeSelect from './components/TimeSelect';
 import PlaceInput from './components/PlaceInput';
 import HoroscopeSection from './horoscope/HoroscopeSection';
+import blogPosts from './blog/posts.json';
 
 // ─── Static data outside component to avoid stale closure warnings ───────────
 const TESTIMONIALS = [
@@ -2952,6 +2953,7 @@ export default function DiaAstroWebsite() {
             <button className="footer-link" onClick={() => scrollToSection('palm')}>Palm Reading</button>
             <a className="footer-link" href="/about-ruchi-bhardwaj">About Ruchi Bhardwaj</a>
             <a className="footer-link" href="/astrology-course">Course Details</a>
+            {blogPosts.count > 0 && <a className="footer-link" href="/blog/">Blog</a>}
             <a className="footer-link" href="/astrology-consultation-hindi-punjabi">Hindi and Punjabi Consultations</a>
             <button className="footer-link" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
             <button className="footer-link" onClick={() => scrollToSection('faq')}>FAQ</button>

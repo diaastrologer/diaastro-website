@@ -8,15 +8,16 @@ const template = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const business = {
-  '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
+  '@type': 'ProfessionalService', '@id': `${SITE}/#organization`, name: 'DiaAstro', alternateName: ['Dia Astro', 'diaastro.in'], url: `${SITE}/`,
   logo: `${SITE}/logo512.png`, email: 'ruchi.bhardwaj@diaastro.in', telephone: '+91-8625815099',
   sameAs: ['https://www.instagram.com/dia.astrologer/', 'https://www.facebook.com/people/DiaAstro-Vedic-Astrology/61588314933055/'], founder: { '@type': 'Person', name: 'Ruchi Bhardwaj', knowsLanguage: ['en', 'hi', 'pa'] },
+  address: { '@type': 'PostalAddress', streetAddress: 'Office 308, Zen Square, Vitthal Nagar, Kharadi', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
   areaServed: ['Pune', 'Delhi', 'India', 'Worldwide'], knowsLanguage: ['en', 'hi', 'pa'],
 };
 
 const pages = [
-  { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro - Vedic Astrology by Ruchi Bhardwaj',
-    description: 'DiaAstro - Vedic Astrology Guidance by Ruchi Bhardwaj. Consultations on career, love, marriage, business and more.' },
+  { file: 'index.html', url: `${SITE}/`, title: 'DiaAstro | Vedic Astrologer Ruchi Bhardwaj in Kharadi, Pune',
+    description: 'Vedic astrologer Ruchi Bhardwaj, Kharadi office, Pune. Career, marriage and business consultations for clients across India and worldwide. +91 86258 15099.' },
   { file: 'kundli.html', url: `${SITE}/kundli`, title: 'Free Janam Kundli Online with PDF, No Sign-up | DiaAstro',
     description: 'Make your free Janam Kundli online: Vedic birth chart, planetary positions, Nakshatra and houses from your birth date, time and place.' },
   { file: 'panchang.html', url: `${SITE}/panchang`, title: 'Aaj Ka Panchang: Rahu Kaal & Shubh Muhurat Today | DiaAstro',
@@ -85,6 +86,15 @@ fs.writeFileSync(path.join(build, '404.html'),
   + '<meta name="robots" content="noindex"/><title>Page not found | DiaAstro</title></head>'
   + '<body style="background:#0B0F2F;color:#F6F1E4;font:20px/1.6 system-ui;text-align:center;padding:60px 20px">'
   + '<h1>Page not found</h1><p><a style="color:#FFD700" href="/">Go to DiaAstro home</a></p></body></html>');
+
+// The other public pages are plain HTML, so they get the same Live Jyotish WhatsApp link.
+const jyotish = '<a href="https://wa.me/918625815099?text=Namaste%20Ruchi%20ji%2C%20I%20would%20like%20a%20consultation." target="_blank" rel="noopener noreferrer" aria-label="Live Jyotish, chat with Ruchi ji on WhatsApp" style="position:fixed;left:12px;bottom:16px;z-index:1000;display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;border-radius:50px;border:3px solid #D4AF37;background:#3d0c1b;color:#fff;text-decoration:none;font:600 16px system-ui;box-shadow:0 0 22px rgba(255,215,0,.65)">'
+  + '<span style="position:relative;display:block;width:48px;height:48px"><b style="display:block;width:48px;height:48px;border-radius:50%;background:url(/Ruchi_Bhardwaj.jpg) 34% 46% / 240%"></b><i style="position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;background:#2ee65a;border:2px solid #3d0c1b"></i></span><span>Live Jyotish<br/><small style="color:#ffe08a">Chat on WhatsApp</small></span></a>';
+for (const file of fs.readdirSync(build)) {
+  if (!file.endsWith('.html') || file === '404.html' || pages.some((p) => p.file === file)) continue;
+  const full = path.join(build, file);
+  fs.writeFileSync(full, fs.readFileSync(full, 'utf8').replace('</body>', () => `${jyotish}</body>`));
+}
 
 // Lets the agent see which commit is live.
 fs.writeFileSync(path.join(build, 'seo-version.txt'), process.env.COMMIT_REF || 'local');
