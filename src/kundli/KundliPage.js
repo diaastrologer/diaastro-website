@@ -86,7 +86,7 @@ export default function KundliPage() {
               <h2>What do you need?</h2>
               <p>Your date of birth, time of birth and place of birth. A birth time taken from a record is best, because the rising sign changes roughly every two hours.</p>
               <h2>What do you get?</h2>
-              <p>The D1 Rashi chart and the D9, D10, D7 and D12 divisional charts, planetary positions, the twelve houses and notes to help you read your chart. You can download it as a PDF or print it.</p>
+              <p>Divisional charts from D1 to D60, Chalit, Karakamsha, Swamsa and transit charts, Ashtakavarga, Shad Bala, planetary positions, the twelve houses, Vimshottari dasha (Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana), Yogini dasha and notes to help you read your chart. You can download it as a PDF or print it.</p>
               <p>For a personal reading of your chart, see <a href="/birth-chart-analysis">birth chart analysis</a>.</p>
             </section>
           </>

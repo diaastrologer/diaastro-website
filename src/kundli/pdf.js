@@ -1,5 +1,8 @@
 import { chartShapes } from './chartShapes';
+import { chartList } from './chartList';
+import { ashtakavargaTable, chalitTable, kalaTable, shadbalaTable, sthanaTable, transitTable } from './tables';
 import { birthLines, details, rows, HEADINGS } from './summary';
+import { LEVELS, SYSTEMS, balanceAtBirth, birthMillis, formatWhen, moonLongitude, nowAt, runningAt, shownMahadashas, subPeriods } from './dasha';
 
 // The built-in PDF fonts cover Latin-1 only.
 const safe = (s) => String(s).replace(/′/g, "'").replace(/″/g, '"').replace(/—/g, '-')
@@ -23,6 +26,16 @@ export async function downloadPdf(k, style) {
   doc.setDrawColor(150, 120, 40);
   lines.forEach(([a, b, c, d]) => doc.line(left + a * s, top + b * s, left + c * s, top + d * s));
   texts.forEach((t) => write(t.t, left + t.x * s, top + t.y * s, t.size * s * 2.83, t.bold, 'center'));
+
+  chartList(k).filter((c) => c.key !== 'd1').forEach((c, n) => {
+    const cell = n % 6;
+    if (cell === 0) { doc.addPage(); write('Charts', 14, 14, 14, true); }
+    const x0 = 14 + (cell % 2) * 97; const y0 = 30 + Math.floor(cell / 2) * 88; const f = 74 / 400;
+    write(c.label, x0 + 37, y0 - 5, 11, true, 'center');
+    const shapes = chartShapes(style, c.varga, c.retrograde);
+    shapes.lines.forEach(([a, b, cx, d]) => doc.line(x0 + a * f, y0 + b * f, x0 + cx * f, y0 + d * f));
+    shapes.texts.forEach((t) => write(t.t, x0 + t.x * f, y0 + t.y * f, t.size * f * 2.83, t.bold, 'center'));
+  });
 
   doc.addPage();
   write('Planetary positions', 14, 16, 14, true);
@@ -54,7 +67,55 @@ export async function downloadPdf(k, style) {
     ['Yogas', i.yogas.map((g) => `${g.name}: ${g.text}`)], ['Planet placements', i.placements]]
     .filter(([, list]) => list.length)
     .forEach(([title, list]) => { y += 3; para(title, 12, true); list.forEach((t) => para(`- ${t}`)); });
+  const table = ({ title, head, full, body }, widths) => {
+    if (y + 8 * 5 > 282) page();
+    y += 4;
+    para(title, 12, true);
+    const line = (cells, bold) => {
+      if (y > 282) page();
+      let at = 14;
+      cells.forEach((c, n) => { write(c, at, y, 8.5, bold); at += widths[n]; });
+      y += 5.4;
+    };
+    line(full || head, true);
+    body.forEach((r) => line(r, false));
+  };
+  const planetColumns = [46, 19, 19, 19, 19, 19, 19, 19];
+  page();
+  if (k.chalit) table(chalitTable(k), [16, 30, 30, 30, 76]);
+  if (k.transit) { table(transitTable(k), [30, 34, 46, 28, 28]); para(`Transit positions at ${k.transit.utc.slice(0, 16)} UTC.`, 8.5); }
+  if (k.ashtakavarga) { const t = ashtakavargaTable(k); table({ ...t, full: [...t.head.slice(0, -1), 'All'] }, [20, 18, 18, 18, 18, 18, 18, 18, 18]); }
+  if (k.shadbala) {
+    [shadbalaTable(k), sthanaTable(k), kalaTable(k)].forEach((t) => table(t, planetColumns));
+    k.shadbala.notes.forEach((n) => para(n, 9));
+  }
+  const birth = birthMillis(k);
+  const moon = moonLongitude(k);
+  const now = nowAt(k);
+  const line = (p, withTime) => `${p.lord}: ${formatWhen(Math.max(p.start, birth), withTime)} to ${formatWhen(p.end, withTime)}`;
+  Object.entries(SYSTEMS).forEach(([system, s]) => {
+    page();
+    const balance = balanceAtBirth(system, moon, birth);
+    para(`${s.label} dasha`, 14, true);
+    para(`Balance at birth: ${balance.lord}, ${balance.text}.`);
+    const running = runningAt(system, moon, birth, now);
+    if (running.length) {
+      para(`Running on ${formatWhen(now)}`, 12, true);
+      running.forEach((p, n) => para(`${LEVELS[n]} - ${line(p, n > 2)}`));
+    }
+    shownMahadashas(system, moon, birth, now).forEach((m) => {
+      y += 2;
+      para(`Mahadasha ${line(m)}`, 11, true);
+      subPeriods(system, m).filter((a) => a.end > birth).forEach((a) => para(`Antardasha ${line(a)}`, 9));
+    });
+    if (s.levels > 2 && running.length > 1) {
+      y += 3;
+      para(`Pratyantardashas in the running ${running[0].lord} - ${running[1].lord} period`, 12, true);
+      subPeriods(system, running[1]).forEach((p) => para(line(p), 9));
+    }
+  });
   y += 4;
+  para('Dasha dates use a 365.25-day year. They are sensitive to the accuracy of the birth time.', 9);
   para(i.notice, 9);
   doc.save(`Kundli-${safe(k.birth.name).replace(/[^A-Za-z0-9]+/g, '-')}.pdf`);
 }

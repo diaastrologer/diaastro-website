@@ -15,7 +15,7 @@ function stack(items, x, y, texts) {
 
 export function chartShapes(style, varga, retrograde = []) {
   const label = (name) => SHORT[name] + (retrograde.includes(name) ? '*' : '');
-  const inSign = (s) => Object.keys(varga.planets).filter((p) => varga.planets[p] === s).map(label);
+  const inSign = (s) => (varga.values ? [String(varga.values[s])] : Object.keys(varga.planets).filter((p) => varga.planets[p] === s).map(label));
   const lines = [[0, 0, 400, 0], [400, 0, 400, 400], [400, 400, 0, 400], [0, 400, 0, 0]];
   const texts = [];
   if (style === 'south') {
@@ -30,7 +30,7 @@ export function chartShapes(style, varga, retrograde = []) {
     for (let h = 0; h < 12; h += 1) {
       const sign = (varga.ascendant + h) % 12;
       texts.push({ x: NORTH_NUMBERS[h][0], y: NORTH_NUMBERS[h][1], t: String(sign + 1), size: 13, muted: true });
-      stack([...(h === 0 ? ['Asc'] : []), ...inSign(sign)], NORTH_PLANETS[h][0], NORTH_PLANETS[h][1], texts);
+      stack([...(h === 0 && !varga.values ? ['Asc'] : []), ...inSign(sign)], NORTH_PLANETS[h][0], NORTH_PLANETS[h][1], texts);
     }
   }
   return { lines, texts };
