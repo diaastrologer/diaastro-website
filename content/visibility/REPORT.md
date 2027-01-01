@@ -3,7 +3,7 @@
 ## Google
 
 Checked 2027-01-01.
-Sitemap NOT sent: HTTP 403 User does not have sufficient permission for site 'sc-domain:diaastro.in'. See also: https://support.google.com/webmasters/answer/2451999.
+Sitemap NOT sent (account used: diaastro-sheets): HTTP 403 User does not have sufficient permission for site 'sc-domain:diaastro.in'. See also: https://support.google.com/webmasters/answer/2451999.
 Indexed by Google: 12 of 12 pages.
 
 ## AI answers
@@ -14,7 +14,7 @@ AI check could not run: gemini-3.8-flash: HTTP 429 You exceeded your current quo
 
 **Review request** (send only to people who have consulted or studied with you, happy or not; no rewards):
 
-> Namaste! Thank you for consulting DiaAstro. If you have a minute, please share your honest experience on Google. It helps others find us: [add the REVIEW_LINK variable, see visibility_agent/README.md]
+> Namaste! Thank you for consulting DiaAstro. If you have a minute, please share your honest experience on Google. It helps others find us: https://g.page/r/CUZarjdiUkJkEBM/review
 
 **This week's Google profile post** (Google Business Profile > Add update):
 
