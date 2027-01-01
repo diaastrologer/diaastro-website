@@ -2825,6 +2825,7 @@ export default function DiaAstroWebsite() {
               <MapPin size={24} />
               <div className="contact-details">
                 <h3>Location</h3>
+                <p>Office 308, Zen Square, Kharadi, Pune 411014</p>
                 <p>Pune and Delhi. Serving clients across India and worldwide</p>
                 <p>Languages: English, Hindi, Punjabi</p>
                 <p>For fees, call <a href="tel:+918625815099">+91 8625815099</a></p>
