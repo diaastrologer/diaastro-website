@@ -1,4 +1,4 @@
 # Blog status
 
-- what-is-sade-sati: queued
-- why-birth-time-matters: queued
+- what-is-sade-sati: due on or after 2027-01-04
+- why-birth-time-matters: due on or after 2027-01-04
